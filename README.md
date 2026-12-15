@@ -1,5 +1,7 @@
 # 丝绸与白银研学工具包
 
+[功能验收与对照图](verification/README.md) · [兼容性与已知限制](verification/README.md#兼容性与已知限制) · [构建与发布校验](verification/build.md)
+
 [下载 1.0.0 安装包](https://github.com/apo-so/ck3-silk-and-silver-toolkit/releases/download/v1.0.0/ck3-silk-and-silver-toolkit-v1.0.0.zip) · [打开交互式手册](https://37pw2uiiomfdx9dqqie.traesite.cn/) · [手册工程](https://github.com/apo-so/ck3-silk-and-silver-handbook)
 
 ![威尼斯城堡与地产建设](docs/gallery/01_地产建设_威尼斯城堡.jpg)

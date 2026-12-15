@@ -1,0 +1,28 @@
+{
+  "version": "1.0.0",
+  "algorithm": "SHA-256",
+  "sha256": {
+    "verification/build.json": "1257e051b3cae2103fc3e24a16c27434ac32f37c4134de6dffaad0446e5e475c",
+    "verification/build.md": "5bd75f9f6d23435358283a06f8892e4171a36eda1f8b56ccfc80e13a01588e6a",
+    "verification/check.py": "685e713697121b8bf6d40d1c156eb9bf66a4ed7a9493232cd6cc1bf809ed3ab6",
+    "verification/compatibility.json": "535012ce0a77778b86386514680de65222382c9426444f6c962b382b9baa1ce5",
+    "verification/compatibility.md": "20e0d7ffaab5a6bf3e103000cc4f6fd88d98c1be85b0dce9d2b196288272ff83",
+    "verification/compatibility.py": "e16d25ae6cbe67effcd8b17f8c8eddfaabc8aedeab279014b8bd731f6e256fe8",
+    "verification/images/h08.jpg": "b34be991f9ac45172b28b2d887346a29a5b2c934223d52f6786f8e7d38f5a073",
+    "verification/images/h11.jpg": "be2d18d8a9c199f03f30f1e4c285b72b41f15451dd3b1b5ec33e23c34ba90028",
+    "verification/images/j07.jpg": "d7a8f7e8a3f2b1bb8bfca3b351fe3c1a9f0a2f7560674d60b7bf219fee066325",
+    "verification/images/n04.jpg": "bb18230deeed44f7d537c86538ac6a714f406758618072d73e8cb35cce68704d",
+    "verification/images/n05.jpg": "22f929749547e5a8a7f997e6bb20c2550a8fad2854f2f0d7aa26ab721dbb977c",
+    "verification/images/p07.jpg": "3cac9b2e3649df4b7d98e2ad9af7ff7705a67e8c0152d074b35426faf8c916aa",
+    "verification/README.md": "a43c634d62f5f78deb8895b7c7590718624315a848c9531d33580d2e913f8879",
+    "verification/runtime.json": "7191b7d73ebe33117ca8cfa6468c30c155cecac058637ac3106ac2125de575e7",
+    "verification/steps.md": "cb88064575669ca97214e84e5307cc3783aec84ebb4331c5220505b288189452",
+    "docs/gallery/01_地产建设_威尼斯城堡.jpg": "8bd764f3d619097242675155caa46434f615fd4bfd48bae535a81a2273d56b94",
+    "docs/gallery/02_市场供需_调入前.jpg": "0f59834ffb4b34af904ad12b50d42bddcff39e53fe111ed88c107819f6cf542b",
+    "docs/gallery/03_市场供需_调入后.jpg": "293367430b41495fe2688521568af0fef3649bccff4cb42e743394f212aeb6ff",
+    "docs/gallery/04_庄园建设_选择花园.jpg": "d17127642a9fd5a7ecdd005d1b9e26e3c2304c6464b969accb280217de6ee824",
+    "docs/gallery/05_庄园建设_花园建成.jpg": "0f08963387976967098e5066434f1ab5240d42a8578b74134a0f91a81143da89",
+    "docs/gallery/06_商会管理_预览放贷人.jpg": "028ecb2d6cd04691794b609f80f6ad94b966168c8e70a760cc51dc92a1547b8d",
+    "docs/gallery/07_共和国_定位原案.jpg": "9ed632994c8a0da26970fa263f2484027dd7305700513393cb3a80f33a08c8fe"
+  }
+}
