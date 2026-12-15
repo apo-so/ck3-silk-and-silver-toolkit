@@ -1,0 +1,9 @@
+﻿l_simp_chinese:
+ ssyx_tip_build:0 "免费速建"
+ ssyx_tip_up:0 "升一级"
+ ssyx_tip_down:0 "退一级"
+ ssyx_tip_remove:0 "拆除此栋"
+ ssyx_remove_title:0 "拆除选中的建筑？"
+ ssyx_remove_desc:0 "仅拆除刚选中的建筑。取消可保留原状。"
+ ssyx_confirm:0 "确认拆除"
+ ssyx_cancel:0 "取消"

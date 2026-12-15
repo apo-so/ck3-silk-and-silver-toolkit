@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>丝绸与白银研学工具包 · 工坊介绍预览</title>
+  <style>html,body{margin:0;min-height:100%;background:#192b3b}html{scroll-padding-top:18px}</style>
+  <style id="ck3-workshop-style">
+    #ck3-workshop-reader {
+      --wk-surface: #192b3b;
+      --wk-panel: #152431;
+      --wk-border: #354b5b;
+      --wk-ink: #c5d2db;
+      --wk-white: #edf3f7;
+      --wk-blue: #79c4ed;
+      --wk-quiet: #a5b7c4;
+      color-scheme: dark;
+      color: var(--wk-ink);
+      background: var(--wk-surface);
+      font: 400 15px/1.68 Arial, "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+    #ck3-workshop-reader *, #ck3-workshop-reader *::before { box-sizing: border-box; }
+    #ck3-workshop-reader .wk-width { max-width: 1066px; margin: 0 auto; padding-inline: clamp(18px, 4vw, 54px); }
+    #ck3-workshop-reader .wk-bar { background: #18222d; border-bottom: 1px solid var(--wk-border); }
+    #ck3-workshop-reader .wk-bar-inner { display: flex; align-items: center; gap: 10px; min-height: 58px; padding-block: 12px; }
+    #ck3-workshop-reader .wk-game { color: var(--wk-white); font-size: 15px; }
+    #ck3-workshop-reader .wk-separator { color: #8296a5; }
+    #ck3-workshop-reader .wk-workshop { color: var(--wk-quiet); font-size: 14px; }
+    #ck3-workshop-reader .wk-preview { margin-inline-start: auto; font-size: 12px; color: var(--wk-quiet); white-space: nowrap; }
+    #ck3-workshop-reader .wk-layout {
+      display: grid; grid-template-columns: minmax(0, 690px) minmax(170px, 216px);
+      align-items: start; justify-content: space-between; gap: clamp(22px, 4vw, 48px);
+      padding-block: clamp(22px, 3.7vw, 42px) 54px;
+    }
+    #ck3-workshop-reader .wk-copy { min-width: 0; }
+    #ck3-workshop-reader .wk-copy h1 {
+      margin: 0 0 16px; padding: 0 0 15px; border-bottom: 1px solid var(--wk-border);
+      color: var(--wk-white); font: 500 clamp(23px, 2.8vw, 30px)/1.35 Arial, "Microsoft YaHei", sans-serif;
+      text-wrap: pretty;
+    }
+    #ck3-workshop-reader .wk-copy h2 {
+      margin: 30px 0 7px; padding: 0; color: var(--wk-blue);
+      font: 500 20px/1.45 Arial, "Microsoft YaHei", sans-serif;
+      scroll-margin-top: 16px;
+    }
+    #ck3-workshop-reader .wk-copy p { margin: 0 0 12px; color: var(--wk-ink); }
+    #ck3-workshop-reader .wk-copy strong { font-weight: 700; color: var(--wk-white); }
+    #ck3-workshop-reader .wk-copy ul { list-style: disc outside; padding: 0 0 0 23px; margin: 8px 0 15px; }
+    #ck3-workshop-reader .wk-copy li { display: list-item; margin: 0 0 7px; padding-inline-start: 2px; }
+    #ck3-workshop-reader .wk-copy li::marker { color: var(--wk-quiet); font-size: .82em; }
+    #ck3-workshop-reader .wk-copy a { color: #9ed2ec; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #63899d; }
+    #ck3-workshop-reader .wk-copy a:hover { color: #fff; text-decoration-color: currentColor; }
+    #ck3-workshop-reader a:focus-visible { outline: 2px solid #9dd7fa; outline-offset: 3px; }
+    #ck3-workshop-reader .wk-copy .wk-version { border-top: 1px solid var(--wk-border); margin: 22px 0 0; padding-top: 12px; font-size: 13px; }
+    #ck3-workshop-reader .wk-directory { position: sticky; top: 18px; padding: 13px 16px 15px; background: var(--wk-panel); align-self: start; }
+    #ck3-workshop-reader .wk-directory-label { margin: 0 0 5px; padding-bottom: 8px; border-bottom: 1px solid var(--wk-border); color: var(--wk-quiet); font-size: 13px; font-weight: 500; }
+    #ck3-workshop-reader .wk-directory ol { list-style: none; margin: 0; padding: 0; }
+    #ck3-workshop-reader .wk-directory li { margin: 0; padding: 0; }
+    #ck3-workshop-reader .wk-directory a { display: block; padding: 6px 0; color: #bad3e2; text-decoration: none; font-size: 13px; line-height: 1.55; text-wrap: balance; }
+    #ck3-workshop-reader .wk-directory a:hover { color: var(--wk-white); text-decoration: underline; }
+    @media (max-width: 790px) {
+      #ck3-workshop-reader .wk-layout { display: block; }
+      #ck3-workshop-reader .wk-directory { display: none; }
+      #ck3-workshop-reader .wk-copy { max-width: 690px; margin: 0 auto; }
+    }
+    @media (max-width: 460px) {
+      #ck3-workshop-reader .wk-bar-inner { min-height: 47px; gap: 7px; }
+      #ck3-workshop-reader .wk-game { font-size: 14px; }
+      #ck3-workshop-reader .wk-copy h2 { font-size: 18px; margin-top: 24px; }
+      #ck3-workshop-reader .wk-copy ul { padding-inline-start: 19px; }
+    }
+    @media print {
+      #ck3-workshop-reader { color-scheme: light; --wk-surface: #fff; --wk-ink: #202830; --wk-white: #111; --wk-blue: #104866; --wk-border: #a3b1b9; background: #fff; }
+      #ck3-workshop-reader .wk-bar, #ck3-workshop-reader .wk-directory { display:none; }
+      #ck3-workshop-reader .wk-layout { display:block; margin:0; padding:0; }
+      #ck3-workshop-reader .wk-copy a { color:#104866; }
+    }
+  </style>
+</head>
+<body>
+  <div id="ck3-workshop-reader" lang="zh-CN">
+    <header class="wk-bar">
+      <div class="wk-width wk-bar-inner"><span class="wk-game">Crusader Kings III</span><span class="wk-separator" aria-hidden="true">›</span><span class="wk-workshop">创意工坊</span><span class="wk-preview">介绍预览</span></div>
+    </header>
+    <div class="wk-width wk-layout">
+      <main><article class="wk-copy" id="ck3-workshop-copy" aria-labelledby="ck3-workshop-title"><h1 id="ck3-workshop-title">丝绸与白银研学工具包</h1>
+<p>随着《丝绸与白银》的推出，《十字军之王 III》又迎来了一次大版本更新。我开了个新档，发现不少熟悉的机制都变了，于是有了这种感觉——明明玩了这么久，怎么反倒有点不会玩了？</p>
+<p>以前拿到一块地，先建什么、再升什么，心里大致有数。现在点开城堡，看见建筑有货物需求，顺着需求查到市场，又牵扯到商会和商路。几个窗口来回看了一圈，还是没拿定主意。眼下到底该先升城堡，还是先把缺的货补上？</p>
+<p>这就是我做这套研学工具包的原因。我想从同一个存档出发，一次只改一个条件。先把城堡升一级，看看领地多了多少收入和兵力。再读回原来的存档，只给市场补货，看看这回有什么不同。</p>
+<p><a href="https://37pw2uiiomfdx9dqqie.traesite.cn/" target="_blank" rel="noopener noreferrer">打开《丝绸与白银研学工具包交互式玩家手册》</a><br>
+在线试用五个分页，不用启动游戏。想断网练习，可以在我的工坊里按手册全名查找离线版。两件作品都能单独使用。</p>
+<h2 id="ck3-workshop-section-1">1.0.0 正式版首发</h2>
+<p>我把地产建设、庄园建设、市场供需、商会管理和共和国放进了同一个独立窗口。你可以改建地产、给庄园添置建筑、调入短缺的货物，也能切换商会宗旨，或是对照共和国的现行法和表决原案。符合条件的建筑可以<strong>免费、即时建成</strong>，三项商人声誉决议也能在窗口里直接触发。</p>
+<p><strong>游戏里的操作会改变当前这一局，建议先另存一份。</strong><br>
+进入游戏，打开右侧的「决议」，在「重要决议」里选择<strong>「丝绸与白银研学工具包」</strong>，点「打开研学窗口」。</p>
+<h2 id="ck3-workshop-section-2">地产建设｜先比较两级城堡</h2>
+<p>从「我的直辖」选一座城堡，点主楼下方的等级数字，看各级的效果、基础费用和工期。点数字只换预览，留意「已建」这一栏。点升降箭头才会改变实际等级。</p>
+<p>想从头建，可以选一块空地产建主楼，也可以改建已有地产。普通区划满了，点「＋」增加容量，再选要建的区划。想给某个区划加建筑，就点里面的附属建筑空位。</p>
+<p><strong>拆区时，区划里的建筑也会一起拆掉。</strong>地产主区划受保护。从「全部地产」查找时，还要看清这块地属于谁。</p>
+<h2 id="ck3-workshop-section-3">庄园建设｜花园和书房各占什么位置？</h2>
+<p>从「我的住所」选好庄园。花园占一块室外地，书房要找建筑里的室内空位。点已有建筑可以比较分支、升级、降级或拆除。游戏会在相应范围内自动选位，降级前先看看现有设施能否放得下。</p>
+<h2 id="ck3-workshop-section-4">市场供需｜补了木料，为什么还在缺货？</h2>
+<p>从地产点「所属市场」，选中木料看需求、进口和缺口。只想补木料，就点这件商品的「调入」。想一起处理多种短缺，就点「满足市场需求」。</p>
+<p>画廊里有两张威尼斯市场的实机图。我点了「满足市场需求」，木料进口从 60 增至 80，缺口归零，茶叶和香料却仍然短缺。能补多少，还要看货源、承接委托的商会和商路。</p>
+<p>「只撤当前市场委托」会一起撤回你用工具包在这个市场发出的委托。选中木料时点它，其他货物的研学委托也会撤回。</p>
+<h2 id="ck3-workshop-section-5">商会管理｜直接体验三项声誉决议</h2>
+<p>点宗旨卡可以比较贸易商、工匠、放贷人和行商。点「速切」才会改变宗旨，不扣威望，原有经验和冷却都会保留。</p>
+<p>想体验商队、工匠或放贷人的声誉事件，可以直接点对应的声誉决议，不必先换宗旨。专属建筑仍按各自的购买条件判断。</p>
+<h2 id="ck3-workshop-section-6">共和国｜改了现行法，议会还在表决什么？</h2>
+<p>共和国玩家可以查看 17 组法律、70 个档位。点「切换」会直接改变现行法，部分改动可能消耗威望。议会仍在表决原来的议案，同组原案一旦通过，可能再次改变刚才的法律。</p>
+<p>点「定位原案法组」可以把两者放在一起看。若看不到原案，先打开游戏里的共和国表决页面，再回到研学窗口。窗口里还可以尝试把截止日提前到次日。这一项我还没在游戏里验证完，议员如何投票、议案能否通过仍由游戏裁决。</p>
+<h2 id="ck3-workshop-section-7">怎样对照结果，能和哪些模组一起用？</h2>
+<p>操作后打开右上角的「研学记录」，确认刚才改了哪个目标，再回到游戏原来的页面看结果。记录可以帮你查操作，想恢复整局还得读档。</p>
+<p>工具包通过独立窗口操作，不依赖《唯主是依研学工具包》或玩家手册。商会和共和国页能做什么取决于角色身份。与同样改动建筑、商路或法律的模组一起使用时，建议先拿存档副本试一遍。</p>
+<h2 id="ck3-workshop-section-8">制作与交流</h2>
+<p>和做《唯主是依研学工具包》时一样，我希望大家能边试边学。我用自己的「观窗」工程设计游戏界面，又把这五页做成了可操作的手册。游戏里的建筑、货物和法律沿用《十字军之王 III》及《丝绸与白银》的设定。</p>
+<p><strong>作者　apo-so</strong><br>
+<a href="https://steamcommunity.com/profiles/76561198854290129/myworkshopfiles?appid=1158310" target="_blank" rel="noopener noreferrer">我的 CK3 自制 Mod</a>　｜　<a href="https://github.com/apo-so/guanchuang" target="_blank" rel="noopener noreferrer">观窗 GitHub</a></p>
+<p>遇到问题，欢迎在评论区留言或进群交流。说一下用的角色、所在分页、点了哪个按钮，以及前后有什么变化，方便我照着复现。</p>
+<p><strong>反馈群 QQ 108936531</strong></p>
+<p class="wk-version"><strong>版本 1.0.0｜正式版｜CK3 1.21.1｜简体中文</strong></p></article></main>
+      <nav class="wk-directory" aria-label="本页目录"><p class="wk-directory-label">本页目录</p><ol id="ck3-workshop-contents"><li><a href="#ck3-workshop-section-1">1.0.0 正式版首发</a></li><li><a href="#ck3-workshop-section-2">地产建设｜先比较两级城堡</a></li><li><a href="#ck3-workshop-section-3">庄园建设｜花园和书房各占什么位置？</a></li><li><a href="#ck3-workshop-section-4">市场供需｜补了木料，为什么还在缺货？</a></li><li><a href="#ck3-workshop-section-5">商会管理｜直接体验三项声誉决议</a></li><li><a href="#ck3-workshop-section-6">共和国｜改了现行法，议会还在表决什么？</a></li><li><a href="#ck3-workshop-section-7">怎样对照结果，能和哪些模组一起用？</a></li><li><a href="#ck3-workshop-section-8">制作与交流</a></li></ol></nav>
+    </div>
+  </div>
+</body>
+</html>

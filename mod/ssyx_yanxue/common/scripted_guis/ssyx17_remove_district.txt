@@ -1,0 +1,38 @@
+﻿ssyx17_remove_district = {
+    scope = character
+    saved_scopes = { target_province target_district }
+    is_valid = {
+        exists = scope:target_province
+        exists = scope:target_district
+        exists = var:ssyx17_land
+        exists = var:ssyx17_d
+        scope:target_province = var:ssyx17_land
+        scope:target_district = var:ssyx17_d
+        scope:target_district.district_province = scope:target_province
+        exists = scope:target_province.holding_district
+        NOT = { scope:target_district = scope:target_province.holding_district }
+    }
+    effect = {
+        if = {
+            limit = {
+                exists = scope:target_province
+                exists = scope:target_district
+                exists = var:ssyx17_land
+                exists = var:ssyx17_d
+                scope:target_province = var:ssyx17_land
+                scope:target_district = var:ssyx17_d
+                scope:target_district.district_province = scope:target_province
+                exists = scope:target_province.holding_district
+                NOT = { scope:target_district = scope:target_province.holding_district }
+            }
+            clear_variable_list = ssyx17_areas
+            clear_variable_list = ssyx10_main_areas
+            clear_variable_list = ssyx10_special_areas
+            remove_variable = ssyx17_d
+            remove_variable = ssyx17_bt
+            remove_variable = ssyx17_now
+            scope:target_district = { remove_district = yes }
+            ssyx17_land_init = yes
+        }
+    }
+}

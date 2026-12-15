@@ -1,0 +1,38 @@
+﻿ssyx19_refresh = {
+ scope = character
+ is_valid = { exists = var:ssyx17_home }
+ effect = {
+  if = { limit = { exists = var:ssyx17_home }
+   ssyx17_inv = yes
+   if = { limit = { exists = var:ssyx17_hnow OR = { var:ssyx17_hmain ?= var:ssyx17_hnow is_target_in_variable_list = { name = ssyx17_inside target = var:ssyx17_hnow } is_target_in_variable_list = { name = ssyx17_outside target = var:ssyx17_hnow } } }
+    ssyx17_htiers = yes
+   }
+   else = { ssyx17_home_init = yes }
+  }
+ }
+}
+ssyx19_cancel = {
+ scope = character
+ effect = {
+  remove_localized_text = ssyx17_query
+  remove_variable = ssyx17_bsearch
+  remove_variable = ssyx17_hpick
+  remove_variable = ssyx17_external
+  if = { limit = { exists = var:ssyx17_hp }
+   set_variable = { name = ssyx17_hnow value = var:ssyx17_hp }
+   set_variable = { name = ssyx17_hview value = var:ssyx17_hp }
+   ssyx17_htiers = yes
+  }
+ }
+}
+ssyx19_view_current = {
+ scope = character
+ is_valid = { exists = var:ssyx17_hnow }
+ effect = { if = { limit = { exists = var:ssyx17_hnow } set_variable = { name = ssyx17_hview value = var:ssyx17_hnow } } }
+}
+ssyx19_menu = {
+ scope = character
+ effect = { if = { limit = { exists = var:ssyx19_menu } remove_variable = ssyx19_menu }
+ else = { set_variable = { name = ssyx19_menu value = yes } } }
+}
+ssyx19_fold = { scope = character effect = { remove_variable = ssyx19_menu } }

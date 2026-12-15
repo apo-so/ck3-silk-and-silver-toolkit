@@ -1,0 +1,2 @@
+﻿gui/ssyx17_window.gui = ssyx17_study_window
+gui/ssyx17_record.gui = ssyx17_record_window

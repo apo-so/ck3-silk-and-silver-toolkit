@@ -1,0 +1,811 @@
+﻿ssyx17_page_land = {
+ scope = character
+ effect = { remove_variable = ssyx18_panel remove_variable = ssyx18_choice remove_variable = ssyx18_target  remove_variable = ssyx17_page_home remove_variable = ssyx17_page_market remove_variable = ssyx17_page_company remove_variable = ssyx17_page_law  set_variable = { name = ssyx17_page_land value = yes } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list  }
+}
+
+ssyx17_page_home = {
+ scope = character
+ effect = { remove_variable = ssyx18_panel remove_variable = ssyx18_choice remove_variable = ssyx18_target  remove_variable = ssyx17_page_land remove_variable = ssyx17_page_market remove_variable = ssyx17_page_company remove_variable = ssyx17_page_law  set_variable = { name = ssyx17_page_home value = yes } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list  if = { limit = { NOT = { exists = var:ssyx17_home } exists = domicile domicile = { OR = { is_domicile_type = estate is_domicile_type = east_asian_estate is_domicile_type = japanese_manor } } }
+ set_variable = { name = ssyx17_home value = domicile } }
+ if = { limit = { exists = var:ssyx17_home } ssyx17_home_init = yes }
+ }
+}
+
+ssyx17_page_market = {
+ scope = character
+ effect = { remove_variable = ssyx18_panel remove_variable = ssyx18_choice remove_variable = ssyx18_target  remove_variable = ssyx17_page_land remove_variable = ssyx17_page_home remove_variable = ssyx17_page_company remove_variable = ssyx17_page_law  set_variable = { name = ssyx17_page_market value = yes } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list  }
+}
+
+ssyx17_page_company = {
+ scope = character
+ effect = { remove_variable = ssyx18_panel remove_variable = ssyx18_choice remove_variable = ssyx18_target  remove_variable = ssyx17_page_land remove_variable = ssyx17_page_home remove_variable = ssyx17_page_market remove_variable = ssyx17_page_law  set_variable = { name = ssyx17_page_company value = yes } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list  }
+}
+
+ssyx17_page_law = {
+ scope = character
+ effect = { remove_variable = ssyx18_panel remove_variable = ssyx18_choice remove_variable = ssyx18_target  remove_variable = ssyx17_page_land remove_variable = ssyx17_page_home remove_variable = ssyx17_page_market remove_variable = ssyx17_page_company  set_variable = { name = ssyx17_page_law value = yes } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list  }
+}
+
+ssyx17_close = {
+ scope = character
+ effect = { remove_variable = ssyx18_panel remove_variable = ssyx18_choice remove_variable = ssyx18_target  remove_variable = ssyx17_open remove_variable = ssyx17_log remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list remove_localized_text = ssyx17_query  }
+}
+
+ssyx17_openlog = {
+ scope = character
+ effect = {  set_variable = { name = ssyx17_log value = yes }  }
+}
+
+ssyx17_closelog = {
+ scope = character
+ effect = { remove_variable = ssyx17_log  }
+}
+
+ssyx17_back = {
+ scope = character
+ effect = { remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list remove_localized_text = ssyx17_query  }
+}
+
+ssyx17_list_land = {
+ scope = character
+ effect = { remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list remove_localized_text = ssyx17_query  set_variable = { name = ssyx17_browse value = yes }  set_variable = { name = ssyx17_offset value = 0 }  save_temporary_scope_as = ssyx17_owner every_barony = { limit = { exists = title_province } title_province = { save_temporary_scope_as = ssyx17_item } scope:ssyx17_owner = {  add_to_variable_list = { name = ssyx17_list target = scope:ssyx17_item }  }  } }
+}
+
+ssyx17_list_market = {
+ scope = character
+ effect = { remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list remove_localized_text = ssyx17_query  set_variable = { name = ssyx17_browse value = yes }  set_variable = { name = ssyx17_offset value = 0 }  save_temporary_scope_as = ssyx17_owner every_barony = { limit = { exists = trade_market trade_market.trade_market_capital ?= this } trade_market = { save_temporary_scope_as = ssyx17_item } scope:ssyx17_owner = {  add_to_variable_list = { name = ssyx17_list target = scope:ssyx17_item }  }  } }
+}
+
+ssyx17_list_home = {
+ scope = character
+ effect = { remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list remove_localized_text = ssyx17_query  set_variable = { name = ssyx17_browse value = yes }  set_variable = { name = ssyx17_offset value = 0 }  save_temporary_scope_as = ssyx17_owner every_domicile = { limit = { exists = owner OR = { is_domicile_type = estate is_domicile_type = east_asian_estate is_domicile_type = japanese_manor } } save_temporary_scope_as = ssyx17_item scope:ssyx17_owner = {  add_to_variable_list = { name = ssyx17_list target = scope:ssyx17_item }  }  } }
+}
+
+ssyx17_prev = {
+ scope = character
+ is_valid = { var:ssyx17_offset >= 4 }
+ effect = { if = { limit = { var:ssyx17_offset >= 4 } change_variable = { name = ssyx17_offset add = -4 }  } }
+}
+
+ssyx17_next = {
+ scope = character
+ effect = { change_variable = { name = ssyx17_offset add = 4 }  }
+}
+
+ssyx17_search = {
+ scope = character
+ effect = {  set_variable = { name = ssyx17_searching value = yes }  trigger_event = ssyx17_input.1  }
+}
+
+ssyx17_clearquery = {
+ scope = character
+ effect = {  set_variable = { name = ssyx17_offset value = 0 } remove_variable = ssyx17_searching remove_localized_text = ssyx17_query }
+}
+
+ssyx17_decision_caravaneer = {
+ scope = character
+ effect = { 
+		save_scope_as = merchant
+		show_as_tooltip = { merchant_caravaneer_capstone_reward_effect = yes }
+		trigger_event = gdp_merchant.8000
+ set_variable = { name = ssyx17_last value = flag:ssyx17_last_repute } if = { limit = { exists = primary_title } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_repute }  set_variable = { name = ssyx17_record_type_1 value = flag:title }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_repute }  set_variable = { name = ssyx17_record_obj_1 value = primary_title }  }
+ }
+}
+
+ssyx17_done_caravaneer = {
+ scope = character
+ is_shown = { exists = primary_title.var:merchant_company_caravaneer_capstone_unlocked }
+ effect = {  }
+}
+
+ssyx17_decision_artisan = {
+ scope = character
+ effect = { 
+		save_scope_as = merchant
+		show_as_tooltip = { merchant_artisan_capstone_reward_effect = yes }
+		trigger_event = gdp_merchant.8001
+ set_variable = { name = ssyx17_last value = flag:ssyx17_last_repute } if = { limit = { exists = primary_title } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_repute }  set_variable = { name = ssyx17_record_type_1 value = flag:title }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_repute }  set_variable = { name = ssyx17_record_obj_1 value = primary_title }  }
+ }
+}
+
+ssyx17_done_artisan = {
+ scope = character
+ is_shown = { exists = primary_title.var:merchant_company_artisan_capstone_unlocked }
+ effect = {  }
+}
+
+ssyx17_decision_creditor = {
+ scope = character
+ effect = { 
+		save_scope_as = merchant
+		show_as_tooltip = { merchant_creditor_capstone_reward_effect = yes }
+		trigger_event = gdp_merchant.8002
+ set_variable = { name = ssyx17_last value = flag:ssyx17_last_repute } if = { limit = { exists = primary_title } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_repute }  set_variable = { name = ssyx17_record_type_1 value = flag:title }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_repute }  set_variable = { name = ssyx17_record_obj_1 value = primary_title }  }
+ }
+}
+
+ssyx17_done_creditor = {
+ scope = character
+ is_shown = { exists = primary_title.var:merchant_company_creditor_capstone_unlocked }
+ effect = {  }
+}
+
+ssyx17_is_family = {
+ scope = character
+ is_shown = { has_realm_law = company_purpose_family }
+ effect = {  }
+}
+
+ssyx17_is_artisan = {
+ scope = character
+ is_shown = { has_realm_law = company_purpose_artisan }
+ effect = {  }
+}
+
+ssyx17_is_creditor = {
+ scope = character
+ is_shown = { has_realm_law = company_purpose_creditor }
+ effect = {  }
+}
+
+ssyx17_is_caravaneer = {
+ scope = character
+ is_shown = { has_realm_law = company_purpose_caravaneer }
+ effect = {  }
+}
+
+ssyx17_republic = {
+ scope = character
+ is_shown = { government_has_flag = government_is_republic }
+ effect = {  }
+}
+
+ssyx17_merchant = {
+ scope = character
+ is_shown = { realm_law_use_company_purpose = yes }
+ effect = {  }
+}
+
+ssyx17_laws_0 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 0 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_type_communal }  add_to_variable_list = { name = ssyx17_laws target = law:republic_type_civic }  add_to_variable_list = { name = ssyx17_laws target = law:republic_type_popular }  add_to_variable_list = { name = ssyx17_laws target = law:republic_type_maritime }  add_to_variable_list = { name = ssyx17_laws target = law:republic_type_noble }  add_to_variable_list = { name = ssyx17_laws target = law:republic_type_roman }  }
+}
+
+ssyx17_laws_1 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 1 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_tier_county }  add_to_variable_list = { name = ssyx17_laws target = law:republic_tier_duchy }  add_to_variable_list = { name = ssyx17_laws target = law:republic_tier_kingdom }  add_to_variable_list = { name = ssyx17_laws target = law:republic_tier_empire }  }
+}
+
+ssyx17_laws_2 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 2 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_composition_patrician }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_composition_council }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_composition_general }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_composition_parliament }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_composition_communal }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_composition_roman_senate }  }
+}
+
+ssyx17_laws_3 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 3 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_authority_constitutional }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_authority_legislative }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_authority_ceremonial }  }
+}
+
+ssyx17_laws_4 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 4 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_voting_thresholds_simple_majority }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_voting_thresholds_large_majority }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_voting_thresholds_unanimous }  }
+}
+
+ssyx17_laws_5 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 5 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_term_length_1 }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_term_length_2 }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_term_length_3 }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_term_length_4 }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_term_length_5 }  add_to_variable_list = { name = ssyx17_laws target = law:republic_assembly_term_length_indefinite }  }
+}
+
+ssyx17_laws_6 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 6 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_senate_size_1 }  add_to_variable_list = { name = ssyx17_laws target = law:republic_senate_size_2 }  add_to_variable_list = { name = ssyx17_laws target = law:republic_senate_size_3 }  }
+}
+
+ssyx17_laws_7 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 7 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_war_declaration_1_limited }  add_to_variable_list = { name = ssyx17_laws target = law:republic_war_declaration_2_unlimited }  }
+}
+
+ssyx17_laws_8 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 8 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_army_organization_1_levy }  add_to_variable_list = { name = ssyx17_laws target = law:republic_army_organization_2_improved_levy }  add_to_variable_list = { name = ssyx17_laws target = law:republic_army_organization_3_maa }  add_to_variable_list = { name = ssyx17_laws target = law:republic_army_organization_4_merc }  }
+}
+
+ssyx17_laws_9 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 9 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_banishment_1_prohibited }  add_to_variable_list = { name = ssyx17_laws target = law:republic_banishment_2_permitted_by_decree }  add_to_variable_list = { name = ssyx17_laws target = law:republic_banishment_3_unrestricted }  }
+}
+
+ssyx17_laws_10 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 10 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_execution_1_prohibited }  add_to_variable_list = { name = ssyx17_laws target = law:republic_execution_2_permitted_by_decree }  add_to_variable_list = { name = ssyx17_laws target = law:republic_execution_3_unrestricted }  }
+}
+
+ssyx17_laws_11 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 11 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_title_revocation_1_disallowed }  add_to_variable_list = { name = ssyx17_laws target = law:republic_title_revocation_2_allowed }  }
+}
+
+ssyx17_laws_12 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 12 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_retract_vassal_1_disallowed }  add_to_variable_list = { name = ssyx17_laws target = law:republic_retract_vassal_2_allowed }  }
+}
+
+ssyx17_laws_13 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 13 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_vassal_refusal_1_allowed }  add_to_variable_list = { name = ssyx17_laws target = law:republic_vassal_refusal_2_treason }  }
+}
+
+ssyx17_laws_14 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 14 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_specialization_none }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_specialization_base_needs }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_specialization_construction }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_specialization_metals }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_specialization_luxury }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_specialization_luxury_food }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_specialization_minerals }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_specialization_textiles }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_specialization_unique }  }
+}
+
+ssyx17_laws_15 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 15 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_pricing_none }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_pricing_arsenal }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_pricing_granary }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_pricing_victualling }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_pricing_caravan }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_pricing_mint }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_pricing_dyeworks }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_pricing_drapery }  add_to_variable_list = { name = ssyx17_laws target = law:republic_trade_pricing_apothecary }  }
+}
+
+ssyx17_laws_16 = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch remove_localized_text = ssyx17_query   set_variable = { name = ssyx17_lawgroup value = 16 } clear_variable_list = ssyx17_laws  add_to_variable_list = { name = ssyx17_laws target = law:republic_end_term_law_1 }  add_to_variable_list = { name = ssyx17_laws target = law:republic_end_term_law_2 }  add_to_variable_list = { name = ssyx17_laws target = law:republic_end_term_law_3 }  }
+}
+
+ssyx17_good = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = scope:row }
+ effect = { if = { limit = { exists = scope:row }  set_variable = { name = ssyx17_good value = scope:row }  } }
+}
+
+ssyx17_market = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = scope:row }
+ effect = { if = { limit = { exists = scope:row }  set_variable = { name = ssyx17_market value = scope:row } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list remove_localized_text = ssyx17_query remove_variable = ssyx17_return  } }
+}
+
+ssyx17_related = {
+ scope = character
+ is_valid = { exists = var:ssyx17_land.barony.trade_market }
+ effect = { if = { limit = { exists = var:ssyx17_land.barony.trade_market } remove_variable = ssyx17_page_land remove_variable = ssyx17_page_home remove_variable = ssyx17_page_company remove_variable = ssyx17_page_law  set_variable = { name = ssyx17_page_market value = yes } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list  set_variable = { name = ssyx17_market value = var:ssyx17_land.barony.trade_market }  set_variable = { name = ssyx17_return value = yes }  } }
+}
+
+ssyx17_my_market = {
+ scope = character
+ is_valid = { any_held_trade_market = { trade_market_owner ?= root } }
+ effect = { if = { limit = { any_held_trade_market = { trade_market_owner ?= root } } remove_variable = ssyx17_page_land remove_variable = ssyx17_page_home remove_variable = ssyx17_page_company remove_variable = ssyx17_page_law  set_variable = { name = ssyx17_page_market value = yes } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list remove_variable = ssyx17_return if = { limit = { exists = capital_barony.trade_market capital_barony.trade_market.trade_market_owner ?= root }  set_variable = { name = ssyx17_market value = capital_barony.trade_market }  }
+else = { ordered_held_trade_market = { limit = { trade_market_owner ?= root } position = 0 save_temporary_scope_as = ssyx17_item root = {  set_variable = { name = ssyx17_market value = scope:ssyx17_item }  } } } } }
+}
+
+ssyx17_market_owner = {
+ scope = character
+ is_shown = { var:ssyx17_market.trade_market_owner ?= root }
+ effect = {  }
+}
+
+ssyx17_capital_market = {
+ scope = character
+ is_shown = { exists = capital_barony.trade_market var:ssyx17_market ?= capital_barony.trade_market }
+ effect = {  }
+}
+
+ssyx17_demand = {
+ scope = character
+ effect = { remove_variable = ssyx17_buy remove_variable = ssyx17_sell  }
+}
+
+ssyx17_buy = {
+ scope = character
+ effect = { remove_variable = ssyx17_buy remove_variable = ssyx17_sell  set_variable = { name = ssyx17_buy value = yes }  }
+}
+
+ssyx17_sell = {
+ scope = character
+ effect = { remove_variable = ssyx17_buy remove_variable = ssyx17_sell  set_variable = { name = ssyx17_sell value = yes }  }
+}
+
+ssyx17_net = {
+ scope = character
+ effect = { remove_variable = ssyx17_tradable  }
+}
+
+ssyx17_tradable = {
+ scope = character
+ effect = {  set_variable = { name = ssyx17_tradable value = yes }  }
+}
+
+ssyx17_filter_all = {
+ scope = character
+ effect = { remove_variable = ssyx17_short remove_variable = ssyx17_sent  }
+}
+
+ssyx17_filter_short = {
+ scope = character
+ effect = { remove_variable = ssyx17_short remove_variable = ssyx17_sent  set_variable = { name = ssyx17_short value = yes }  }
+}
+
+ssyx17_filter_sent = {
+ scope = character
+ effect = { remove_variable = ssyx17_short remove_variable = ssyx17_sent  set_variable = { name = ssyx17_sent value = yes }  }
+}
+
+ssyx17_deficit = {
+ scope = character
+ saved_scopes = { good }
+ is_shown = { exists = scope:good var:ssyx17_market ?= { trade_good_unfulfilled_need = { target = scope:good value > 0 } } }
+ effect = {  }
+}
+
+ssyx17_sent_good = {
+ scope = character
+ saved_scopes = { good }
+ is_shown = { exists = scope:good var:ssyx17_market ?= { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= scope:good } } }
+ effect = {  }
+}
+
+ssyx17_land = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = scope:row exists = scope:row.barony }
+ effect = { if = { limit = { exists = scope:row exists = scope:row.barony } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list remove_localized_text = ssyx17_query  set_variable = { name = ssyx17_land value = scope:row }  ssyx17_land_init = yes
+ if = { limit = { var:ssyx17_land = { has_holding = no } }
+  set_variable = { name = ssyx18_vacant value = yes }
+  set_variable = { name = ssyx18_panel value = yes }
+  set_variable = { name = ssyx18_target value = scope:row }
+ }  } }
+}
+
+ssyx17_capital = {
+ scope = character
+ is_valid = { exists = capital_province.holding_district }
+ effect = { if = { limit = { exists = capital_province.holding_district } remove_variable = ssyx17_page_home remove_variable = ssyx17_page_market remove_variable = ssyx17_page_company remove_variable = ssyx17_page_law  set_variable = { name = ssyx17_page_land value = yes } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list  set_variable = { name = ssyx17_land value = capital_province }  ssyx17_land_init = yes  } }
+}
+
+ssyx17_district = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = scope:row scope:row.district_province = var:ssyx17_land }
+ effect = { if = { limit = { exists = scope:row scope:row.district_province = var:ssyx17_land }  set_variable = { name = ssyx17_d value = scope:row }  ssyx17_buildings = yes  } }
+}
+
+ssyx17_built = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = scope:row  }
+ effect = { if = { limit = { exists = scope:row  } remove_variable = ssyx17_choosing remove_variable = ssyx17_adding  set_variable = { name = ssyx17_bt value = scope:row }  set_variable = { name = ssyx17_now value = scope:row }  ssyx17_tiers = yes  } }
+}
+
+ssyx17_view = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = scope:row  }
+ effect = { if = { limit = { exists = scope:row  }  set_variable = { name = ssyx17_bt value = scope:row }  } }
+}
+
+ssyx17_candidate = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = scope:row  }
+ effect = { if = { limit = { exists = scope:row  }  set_variable = { name = ssyx17_bt value = scope:row }  set_variable = { name = ssyx17_now value = scope:row }  ssyx17_tiers = yes  } }
+}
+
+ssyx17_choose = {
+ scope = character
+ is_valid = { exists = var:ssyx17_d }
+ effect = { if = { limit = { exists = var:ssyx17_d } remove_variable = ssyx17_adding remove_variable = ssyx17_bt remove_variable = ssyx17_now remove_variable = ssyx17_bsearch  ssyx17_catalog = yes  save_temporary_scope_as = ssyx17_owner 
+ every_in_list = { variable = ssyx17_options
+  save_temporary_scope_as = ssyx17_initial_option
+  scope:ssyx17_owner = { if = { limit = { NOT = { exists = var:ssyx17_now } }
+   set_variable = { name = ssyx17_bt value = scope:ssyx17_initial_option }
+   set_variable = { name = ssyx17_now value = scope:ssyx17_initial_option }
+  } }
+ }  ssyx17_tiers = yes  set_variable = { name = ssyx17_choosing value = yes }  } }
+}
+
+ssyx17_find_building = {
+ scope = character
+ effect = {  set_variable = { name = ssyx17_bsearch value = yes }  remove_localized_text = ssyx17_query trigger_event = ssyx17_input.1 }
+}
+
+ssyx17_bsearch_clear = {
+ scope = character
+ effect = { remove_variable = ssyx17_bsearch  remove_localized_text = ssyx17_query }
+}
+
+ssyx17_new_area = {
+ scope = character
+ effect = { remove_variable = ssyx17_choosing  set_variable = { name = ssyx17_adding value = yes }  }
+}
+
+ssyx17_land_back = {
+ scope = character
+ effect = {  ssyx17_buildings = yes  }
+}
+
+ssyx17_reload_land = {
+ scope = character
+ effect = {  ssyx17_land_init = yes  }
+}
+
+ssyx17_has_space = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { free_district_slots > 0 } }
+ effect = {  }
+}
+
+ssyx17_has_slot = {
+ scope = character
+ is_shown = { var:ssyx17_d ?= { free_building_slots > 0 } }
+ effect = {  }
+}
+
+ssyx17_space = {
+ scope = character
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { has_ongoing_holding_construction = no } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { has_ongoing_holding_construction = no } } var:ssyx17_land = { add_province_modifier = ssyx17_room }  ssyx17_district_counts = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_space } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_space }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_space }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_guild = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:guild_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:guild_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:guild_district } } } } var:ssyx17_land = { add_regular_district = guild_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:guild_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_market = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:market_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:market_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:market_district } } } } var:ssyx17_land = { add_regular_district = market_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:market_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_port = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:port_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:port_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:port_district } } } } var:ssyx17_land = { add_regular_district = port_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:port_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_border_forts = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:border_forts_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:border_forts_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:border_forts_district } } } } var:ssyx17_land = { add_regular_district = border_forts_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:border_forts_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_walls = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:walls_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:walls_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:walls_district } } } } var:ssyx17_land = { add_regular_district = walls_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:walls_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_military = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:military_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:military_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:military_district } } } } var:ssyx17_land = { add_regular_district = military_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:military_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_bureaucratic = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:bureaucratic_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:bureaucratic_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:bureaucratic_district } } } } var:ssyx17_land = { add_regular_district = bureaucratic_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:bureaucratic_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_household = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:household_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:household_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:household_district } } } } var:ssyx17_land = { add_regular_district = household_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:household_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_temple = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:temple_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:temple_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:temple_district } } } } var:ssyx17_land = { add_regular_district = temple_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:temple_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_religious_community = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:religious_community_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:religious_community_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:religious_community_district } } } } var:ssyx17_land = { add_regular_district = religious_community_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:religious_community_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_mandala = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:mandala_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:mandala_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:mandala_district } } } } var:ssyx17_land = { add_regular_district = mandala_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:mandala_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_patrician = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:patrician_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:patrician_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:patrician_district } } } } var:ssyx17_land = { add_regular_district = patrician_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:patrician_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_entertainment = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:entertainment_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:entertainment_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:entertainment_district } } } } var:ssyx17_land = { add_regular_district = entertainment_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:entertainment_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_urban_housing = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:urban_housing_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:urban_housing_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:urban_housing_district } } } } var:ssyx17_land = { add_regular_district = urban_housing_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:urban_housing_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_manor_houses = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:manor_houses_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:manor_houses_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:manor_houses_district } } } } var:ssyx17_land = { add_regular_district = manor_houses_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:manor_houses_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_villages = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:villages_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:villages_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:villages_district } } } } var:ssyx17_land = { add_regular_district = villages_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:villages_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_tribal_economy_prestige = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:tribal_economy_prestige_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:tribal_economy_prestige_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:tribal_economy_prestige_district } } } } var:ssyx17_land = { add_regular_district = tribal_economy_prestige_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:tribal_economy_prestige_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_tribal_military = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:tribal_military_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:tribal_military_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:tribal_military_district } } } } var:ssyx17_land = { add_regular_district = tribal_military_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:tribal_military_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_zone_tribal_wanua = {
+ scope = character
+ is_shown = { var:ssyx17_land ?= { NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:tribal_wanua_district } } } }
+ is_valid = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:tribal_wanua_district } } } }
+ effect = { if = { limit = { exists = var:ssyx17_land var:ssyx17_land = { free_district_slots > 0 has_ongoing_holding_construction = no NOT = { any_built_regular_district = { include_inactive = yes district_type = district_type:tribal_wanua_district } } } } var:ssyx17_land = { add_regular_district = tribal_wanua_district }  ssyx17_land_init = yes  save_temporary_scope_as = ssyx17_owner var:ssyx17_land = { every_built_regular_district = { limit = { district_type = district_type:tribal_wanua_district } save_temporary_scope_as = ssyx17_z scope:ssyx17_owner = {  set_variable = { name = ssyx17_d value = scope:ssyx17_z }  }  } }  ssyx17_buildings = yes  set_variable = { name = ssyx17_last value = flag:ssyx17_last_area } if = { limit = { exists = var:ssyx17_land } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_area }  set_variable = { name = ssyx17_record_type_1 value = flag:land }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_area }  set_variable = { name = ssyx17_record_obj_1 value = var:ssyx17_land }  }
+ } }
+}
+
+ssyx17_oath_blocked = {
+ scope = character
+ saved_scopes = { target_province target_type }
+ is_shown = {  OR = { scope:target_type = building_type:oath_warriors_building_01 scope:target_type = building_type:oath_faithful_building_01 scope:target_type = building_type:oath_poor_building_01 }  NOT = { ssyx17_meets_oath_requirement = yes } }
+ effect = {  }
+}
+
+ssyx17_home = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = scope:row scope:row = { OR = { is_domicile_type = estate is_domicile_type = east_asian_estate is_domicile_type = japanese_manor } } }
+ effect = { if = { limit = { exists = scope:row scope:row = { OR = { is_domicile_type = estate is_domicile_type = east_asian_estate is_domicile_type = japanese_manor } } }  set_variable = { name = ssyx17_home value = scope:row } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list remove_localized_text = ssyx17_query  ssyx17_home_init = yes  } }
+}
+
+ssyx17_my_home = {
+ scope = character
+ is_valid = { exists = domicile domicile = { OR = { is_domicile_type = estate is_domicile_type = east_asian_estate is_domicile_type = japanese_manor } } }
+ effect = { if = { limit = { exists = domicile domicile = { OR = { is_domicile_type = estate is_domicile_type = east_asian_estate is_domicile_type = japanese_manor } } } remove_variable = ssyx17_page_land remove_variable = ssyx17_page_market remove_variable = ssyx17_page_company remove_variable = ssyx17_page_law  set_variable = { name = ssyx17_page_home value = yes } remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list  set_variable = { name = ssyx17_home value = domicile }  ssyx17_home_init = yes  } }
+}
+
+ssyx17_home_main = {
+ scope = character
+ is_valid = { exists = var:ssyx17_home  }
+ effect = { if = { limit = { exists = var:ssyx17_home  }  ssyx17_home_init = yes  } }
+}
+
+ssyx17_home_ext = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = var:ssyx17_home is_target_in_variable_list = { name = ssyx17_outside target = scope:row } }
+ effect = { if = { limit = { exists = var:ssyx17_home is_target_in_variable_list = { name = ssyx17_outside target = scope:row } } remove_variable = ssyx17_hpick  set_variable = { name = ssyx17_hp value = scope:row }  set_variable = { name = ssyx17_hnow value = scope:row }  set_variable = { name = ssyx17_hview value = scope:row }  ssyx17_inv = yes  ssyx17_htiers = yes  } }
+}
+
+ssyx17_home_in = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = var:ssyx17_home is_target_in_variable_list = { name = ssyx17_inside target = scope:row } }
+ effect = { if = { limit = { exists = var:ssyx17_home is_target_in_variable_list = { name = ssyx17_inside target = scope:row } } remove_variable = ssyx17_hpick  set_variable = { name = ssyx17_hnow value = scope:row }  set_variable = { name = ssyx17_hview value = scope:row }  ssyx17_htiers = yes  } }
+}
+
+ssyx17_home_level = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = scope:row is_target_in_variable_list = { name = ssyx17_hlevels target = scope:row } }
+ effect = { if = { limit = { exists = scope:row is_target_in_variable_list = { name = ssyx17_hlevels target = scope:row } }  set_variable = { name = ssyx17_hview value = scope:row }  } }
+}
+
+ssyx17_home_upgrade_shown = {
+ scope = character
+ saved_scopes = { row }
+ is_shown = { exists = scope:row is_target_in_variable_list = { name = ssyx17_hup target = scope:row } }
+ effect = {  }
+}
+
+ssyx17_home_opt = {
+ scope = character
+ saved_scopes = { row }
+ is_valid = { exists = var:ssyx17_hpick exists = scope:row OR = { AND = { exists = var:ssyx17_external is_target_in_variable_list = { name = ssyx17_outdoor target = scope:row } } AND = { NOT = { exists = var:ssyx17_external } is_target_in_variable_list = { name = ssyx17_indoor target = scope:row } } } }
+ effect = { if = { limit = { exists = var:ssyx17_hpick exists = scope:row OR = { AND = { exists = var:ssyx17_external is_target_in_variable_list = { name = ssyx17_outdoor target = scope:row } } AND = { NOT = { exists = var:ssyx17_external } is_target_in_variable_list = { name = ssyx17_indoor target = scope:row } } } }  set_variable = { name = ssyx17_hnow value = scope:row }  set_variable = { name = ssyx17_hview value = scope:row }  ssyx17_htiers = yes  } }
+}
+
+ssyx17_home_parent = {
+ scope = character
+ effect = { remove_variable = ssyx17_hpick  set_variable = { name = ssyx17_hnow value = var:ssyx17_hp }  set_variable = { name = ssyx17_hview value = var:ssyx17_hp }  ssyx17_htiers = yes  }
+}
+
+ssyx17_empty_in = {
+ scope = character
+ is_valid = { exists = var:ssyx17_home var:ssyx17_home = { has_ongoing_domicile_construction = no } OR = { AND = { var:ssyx17_hbase ?= flag:east_asian_estate_ancestral_shrine_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_ancestral_shrine_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_barracks_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_barracks_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_garden_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_garden_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_gate_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_gate_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_grazing_land_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_grazing_land_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_health_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_health_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_main_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_main_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_market_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_market_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_rice_field_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_rice_field_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_silk_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_silk_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_stable_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_stable_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_storage_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_storage_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_tea_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_tea_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_temple_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_temple_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_watchtower_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_watchtower_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_workshop_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_workshop_01 } } AND = { var:ssyx17_hbase ?= flag:estate_main_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = estate_main_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_archive_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_archive_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_armory_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_armory_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_brewery_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_brewery_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_fields_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_fields_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_garden_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_garden_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_horse_pastures_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_horse_pastures_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_manor_main_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_manor_main_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_shrine_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_shrine_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_stables_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_stables_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_tea_house_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_tea_house_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_tea_plantation_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_tea_plantation_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_watch_house_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_watch_house_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_workshop_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_workshop_01 } } } }
+ effect = { if = { limit = { exists = var:ssyx17_home var:ssyx17_home = { has_ongoing_domicile_construction = no } OR = { AND = { var:ssyx17_hbase ?= flag:east_asian_estate_ancestral_shrine_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_ancestral_shrine_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_barracks_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_barracks_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_garden_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_garden_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_gate_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_gate_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_grazing_land_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_grazing_land_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_health_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_health_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_main_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_main_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_market_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_market_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_rice_field_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_rice_field_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_silk_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_silk_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_stable_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_stable_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_storage_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_storage_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_tea_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_tea_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_temple_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_temple_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_watchtower_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_watchtower_01 } } AND = { var:ssyx17_hbase ?= flag:east_asian_estate_workshop_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = east_asian_estate_workshop_01 } } AND = { var:ssyx17_hbase ?= flag:estate_main_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = estate_main_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_archive_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_archive_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_armory_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_armory_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_brewery_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_brewery_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_fields_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_fields_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_garden_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_garden_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_horse_pastures_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_horse_pastures_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_manor_main_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_manor_main_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_shrine_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_shrine_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_stables_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_stables_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_tea_house_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_tea_house_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_tea_plantation_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_tea_plantation_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_watch_house_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_watch_house_01 } } AND = { var:ssyx17_hbase ?= flag:japanese_workshop_01 var:ssyx17_home = { domicile_building_has_free_internal_slot = japanese_workshop_01 } } } } remove_localized_text = ssyx17_query remove_variable = ssyx17_bsearch set_variable = { name = ssyx17_hpick value = yes } remove_variable = ssyx17_external remove_variable = ssyx17_hnow remove_variable = ssyx17_hview remove_variable = ssyx17_hbuild } }
+}
+
+ssyx17_empty_ext = {
+ scope = character
+ is_valid = { exists = var:ssyx17_home var:ssyx17_hext > 0 var:ssyx17_home = { has_ongoing_domicile_construction = no free_external_domicile_building_slots > 0 } }
+ effect = { if = { limit = { exists = var:ssyx17_home var:ssyx17_hext > 0 var:ssyx17_home = { has_ongoing_domicile_construction = no free_external_domicile_building_slots > 0 } } remove_localized_text = ssyx17_query remove_variable = ssyx17_bsearch set_variable = { name = ssyx17_hpick value = yes } set_variable = { name = ssyx17_external value = yes } remove_variable = ssyx17_hnow remove_variable = ssyx17_hview remove_variable = ssyx17_hbuild } }
+}
+
+ssyx17_find_law = {
+ scope = character
+ effect = {  set_variable = { name = ssyx17_lawsearch value = yes }  remove_localized_text = ssyx17_query trigger_event = ssyx17_input.1 }
+}
+
+ssyx17_clear_law_search = {
+ scope = character
+ effect = { remove_variable = ssyx17_lawsearch  remove_localized_text = ssyx17_query }
+}
+
+ssyx17_find_good = {
+ scope = character
+ effect = {  set_variable = { name = ssyx17_gsearch value = yes }  remove_localized_text = ssyx17_query trigger_event = ssyx17_input.1 }
+}
+
+ssyx17_clear_good_search = {
+ scope = character
+ effect = { remove_variable = ssyx17_gsearch  remove_localized_text = ssyx17_query }
+}
+
+ssyx17_market_has_actual_goods_need = {
+ scope = character
+ saved_scopes = { market }
+ is_shown = { scope:market ?= { any_trade_good_with_unfulfilled_need = { always = yes } } }
+ effect = {  }
+}
+
+ssyx17_market_has_category_need = {
+ scope = character
+ saved_scopes = { market }
+ is_shown = { scope:market ?= { any_trade_category_with_unfulfilled_need = { always = yes } } }
+ effect = {  }
+}
+
+ssyx17_open = {
+ scope = character
+ effect = {  ssyx17_open = yes  }
+}
+
+ssyx17_home_busy = { scope = character is_shown = { var:ssyx17_home ?= { has_ongoing_domicile_construction = yes } } effect = {} }

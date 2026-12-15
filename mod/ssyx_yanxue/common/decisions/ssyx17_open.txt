@@ -1,0 +1,13 @@
+﻿ssyx17_open_decision = {
+ decision_group_type = major
+ picture = { reference = "gfx/interface/illustrations/decisions/tgp_silk_road.dds" }
+ desc = ssyx17_open_decision_desc
+ selection_tooltip = ssyx17_open_decision_tooltip
+ confirm_text = ssyx17_open_decision_confirm
+ is_shown = { is_ai = no }
+ is_valid = { always = yes }
+ effect = { hidden_effect = { ssyx17_open = yes } }
+ ai_check_interval = 0
+ ai_potential = { always = no }
+ ai_will_do = { base = 0 }
+}

@@ -1,0 +1,4 @@
+﻿l_simp_chinese:
+ ssyx_purpose_quick: "速切"
+ ssyx_purpose_active: "#P 当前#!"
+ ssyx_purpose_quick_tt: "#T 立即切换为[Law.GetNameNoTooltip]#!\n不消耗威望，已有冷却不影响速切，也不会新增冷却。\n保留各路线经验，不领取声誉决议奖励。"

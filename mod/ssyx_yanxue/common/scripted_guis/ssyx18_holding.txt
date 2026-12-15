@@ -1,0 +1,89 @@
+﻿ssyx18_empty = {
+ scope = character
+ effect = { remove_variable = ssyx17_browse remove_variable = ssyx17_searching clear_variable_list = ssyx17_list remove_localized_text = ssyx17_query  set_variable = { name = ssyx17_browse value = yes }  set_variable = { name = ssyx17_offset value = 0 }  save_temporary_scope_as = ssyx17_owner every_barony = { limit = { exists = title_province title_province = { has_holding = no } } title_province = { save_temporary_scope_as = ssyx17_item } scope:ssyx17_owner = {  add_to_variable_list = { name = ssyx17_list target = scope:ssyx17_item }  }  } }
+}
+ssyx18_change = {
+ scope = character
+ is_valid = { exists = var:ssyx17_land }
+ effect = { if = { limit = { exists = var:ssyx17_land }
+  remove_variable = ssyx17_browse remove_variable = ssyx17_searching remove_variable = ssyx17_adding remove_variable = ssyx17_choosing
+  remove_variable = ssyx18_choice set_variable = { name = ssyx18_panel value = yes }
+  set_variable = { name = ssyx18_target value = var:ssyx17_land }
+ } }
+}
+ssyx18_cancel = {
+ scope = character
+ effect = {
+  remove_variable = ssyx18_panel remove_variable = ssyx18_choice remove_variable = ssyx18_target
+  if = { limit = { exists = var:ssyx18_vacant exists = capital_province.holding_district }
+   set_variable = { name = ssyx17_land value = capital_province } ssyx17_land_init = yes
+  }
+ }
+}
+ssyx18_pick_castle_holding = {
+ scope = character
+ effect = { if = { limit = { exists = var:ssyx18_panel exists = var:ssyx18_target var:ssyx18_target = var:ssyx17_land }
+  set_variable = { name = ssyx18_choice value = 1 } } }
+}
+ssyx18_check_castle_holding = { scope = character is_shown = { exists = var:ssyx18_choice var:ssyx18_choice = 1 } effect = { } }
+ssyx18_pick_tribal_holding = {
+ scope = character
+ effect = { if = { limit = { exists = var:ssyx18_panel exists = var:ssyx18_target var:ssyx18_target = var:ssyx17_land }
+  set_variable = { name = ssyx18_choice value = 2 } } }
+}
+ssyx18_check_tribal_holding = { scope = character is_shown = { exists = var:ssyx18_choice var:ssyx18_choice = 2 } effect = { } }
+ssyx18_pick_city_holding = {
+ scope = character
+ effect = { if = { limit = { exists = var:ssyx18_panel exists = var:ssyx18_target var:ssyx18_target = var:ssyx17_land }
+  set_variable = { name = ssyx18_choice value = 3 } } }
+}
+ssyx18_check_city_holding = { scope = character is_shown = { exists = var:ssyx18_choice var:ssyx18_choice = 3 } effect = { } }
+ssyx18_pick_church_holding = {
+ scope = character
+ effect = { if = { limit = { exists = var:ssyx18_panel exists = var:ssyx18_target var:ssyx18_target = var:ssyx17_land }
+  set_variable = { name = ssyx18_choice value = 4 } } }
+}
+ssyx18_check_church_holding = { scope = character is_shown = { exists = var:ssyx18_choice var:ssyx18_choice = 4 } effect = { } }
+ssyx18_pick_temple_citadel_holding = {
+ scope = character
+ effect = { if = { limit = { exists = var:ssyx18_panel exists = var:ssyx18_target var:ssyx18_target = var:ssyx17_land }
+  set_variable = { name = ssyx18_choice value = 5 } } }
+}
+ssyx18_check_temple_citadel_holding = { scope = character is_shown = { exists = var:ssyx18_choice var:ssyx18_choice = 5 } effect = { } }
+ssyx18_pick_nomad_holding = {
+ scope = character
+ effect = { if = { limit = { exists = var:ssyx18_panel exists = var:ssyx18_target var:ssyx18_target = var:ssyx17_land }
+  set_variable = { name = ssyx18_choice value = 6 } } }
+}
+ssyx18_check_nomad_holding = { scope = character is_shown = { exists = var:ssyx18_choice var:ssyx18_choice = 6 } effect = { } }
+ssyx18_pick_herder_holding = {
+ scope = character
+ effect = { if = { limit = { exists = var:ssyx18_panel exists = var:ssyx18_target var:ssyx18_target = var:ssyx17_land }
+  set_variable = { name = ssyx18_choice value = 7 } } }
+}
+ssyx18_check_herder_holding = { scope = character is_shown = { exists = var:ssyx18_choice var:ssyx18_choice = 7 } effect = { } }
+ssyx18_apply = {
+ scope = character
+ saved_scopes = { target_province }
+ is_valid = { exists = var:ssyx18_panel exists = var:ssyx18_choice exists = scope:target_province exists = var:ssyx18_target
+ scope:target_province = var:ssyx17_land scope:target_province = var:ssyx18_target
+ scope:target_province = { has_ongoing_holding_construction = no }
+ OR = { AND = { exists = var:ssyx18_vacant scope:target_province = { has_holding = no } }
+ AND = { NOT = { exists = var:ssyx18_vacant } scope:target_province = { has_holding = yes } } }
+ OR = { AND = { var:ssyx18_choice = 1 scope:target_province = { NOT = { has_holding_type = castle_holding } } } AND = { var:ssyx18_choice = 2 scope:target_province = { NOT = { has_holding_type = tribal_holding } } } AND = { var:ssyx18_choice = 3 scope:target_province = { NOT = { has_holding_type = city_holding } } } AND = { var:ssyx18_choice = 4 scope:target_province = { NOT = { has_holding_type = church_holding } } } AND = { var:ssyx18_choice = 5 scope:target_province = { NOT = { has_holding_type = temple_citadel_holding } } } AND = { var:ssyx18_choice = 6 scope:target_province = { NOT = { has_holding_type = nomad_holding } } } AND = { var:ssyx18_choice = 7 scope:target_province = { NOT = { has_holding_type = herder_holding } } } } }
+ effect = { if = { limit = { exists = var:ssyx18_panel exists = var:ssyx18_choice exists = scope:target_province exists = var:ssyx18_target
+ scope:target_province = var:ssyx17_land scope:target_province = var:ssyx18_target
+ scope:target_province = { has_ongoing_holding_construction = no }
+ OR = { AND = { exists = var:ssyx18_vacant scope:target_province = { has_holding = no } }
+ AND = { NOT = { exists = var:ssyx18_vacant } scope:target_province = { has_holding = yes } } }
+ OR = { AND = { var:ssyx18_choice = 1 scope:target_province = { NOT = { has_holding_type = castle_holding } } } AND = { var:ssyx18_choice = 2 scope:target_province = { NOT = { has_holding_type = tribal_holding } } } AND = { var:ssyx18_choice = 3 scope:target_province = { NOT = { has_holding_type = city_holding } } } AND = { var:ssyx18_choice = 4 scope:target_province = { NOT = { has_holding_type = church_holding } } } AND = { var:ssyx18_choice = 5 scope:target_province = { NOT = { has_holding_type = temple_citadel_holding } } } AND = { var:ssyx18_choice = 6 scope:target_province = { NOT = { has_holding_type = nomad_holding } } } AND = { var:ssyx18_choice = 7 scope:target_province = { NOT = { has_holding_type = herder_holding } } } } }
+ if = { limit = { var:ssyx18_choice = 1 } scope:target_province = { set_holding_type = castle_holding } }
+ else_if = { limit = { var:ssyx18_choice = 2 } scope:target_province = { set_holding_type = tribal_holding } }
+ else_if = { limit = { var:ssyx18_choice = 3 } scope:target_province = { set_holding_type = city_holding } }
+ else_if = { limit = { var:ssyx18_choice = 4 } scope:target_province = { set_holding_type = church_holding } }
+ else_if = { limit = { var:ssyx18_choice = 5 } scope:target_province = { set_holding_type = temple_citadel_holding } }
+ else_if = { limit = { var:ssyx18_choice = 6 } scope:target_province = { set_holding_type = nomad_holding } }
+ else_if = { limit = { var:ssyx18_choice = 7 } scope:target_province = { set_holding_type = herder_holding } }
+ ssyx17_own = yes ssyx17_land_init = yes
+ } }
+}

@@ -1,0 +1,77 @@
+﻿ssyx_supply_one = {
+    scope = character
+    saved_scopes = { market good }
+    is_valid = { exists = scope:market exists = scope:good scope:market = { trade_good_unfulfilled_need = { target = scope:good value > 0 } } }
+    effect = {
+        if = {
+            limit = { exists = scope:market exists = scope:good scope:market = { trade_good_unfulfilled_need = { target = scope:good value > 0 } } }
+            save_temporary_scope_as = ssyx_issuer
+            scope:market = { save_temporary_scope_as = ssyx_market }
+            ssyx_collect_carriers = yes
+
+# ssyx17_observe_begin
+save_temporary_scope_value_as = { name = ssyx17_observed_need_before value = "scope:market.trade_good_unfulfilled_need(scope:good)" }
+# ssyx17_observe_end
+            ssyx_import_selected = yes
+# ssyx17_observe_begin
+ set_variable = { name = ssyx17_last value = flag:ssyx17_last_market } if = { limit = { exists = scope:market } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_market }  set_variable = { name = ssyx17_record_type_1 value = flag:market }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_market }  set_variable = { name = ssyx17_record_obj_1 value = scope:market }  }
+if = { limit = { scope:market = { trade_good_unfulfilled_need = { target = scope:good value = 0 } } }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_market_filled }  }
+if = { limit = { scope:market = { trade_good_unfulfilled_need = { target = scope:good value > 0 } trade_good_unfulfilled_need = { target = scope:good value < scope:ssyx17_observed_need_before } } }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_market_partial }  }
+if = { limit = { scope:market = { trade_good_unfulfilled_need = { target = scope:good value >= scope:ssyx17_observed_need_before } } }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_market_none }  }
+
+# ssyx17_observe_end
+        }
+    }
+}
+
+ssyx_supply_all = {
+    scope = character
+    saved_scopes = { market }
+    is_valid = { exists = scope:market scope:market = { OR = { any_trade_good_with_unfulfilled_need = { always = yes } any_trade_category_with_unfulfilled_need = { always = yes } } } }
+    effect = {
+        if = {
+            limit = { exists = scope:market scope:market = { OR = { any_trade_good_with_unfulfilled_need = { always = yes } any_trade_category_with_unfulfilled_need = { always = yes } } } }
+            save_temporary_scope_as = ssyx_issuer
+            scope:market = { save_temporary_scope_as = ssyx_market }
+            ssyx_collect_carriers = yes
+            ssyx_import_market = yes
+# ssyx17_observe_begin
+set_variable = { name = ssyx17_last value = flag:ssyx17_last_market } if = { limit = { exists = scope:market } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_market }  set_variable = { name = ssyx17_record_type_1 value = flag:market }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_market }  set_variable = { name = ssyx17_record_obj_1 value = scope:market }  }
+if = { limit = { scope:market = { NOT = { OR = { any_trade_good_with_unfulfilled_need = { always = yes } any_trade_category_with_unfulfilled_need = { always = yes } } } } }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_market_all }  }
+if = { limit = { scope:market = { any_trade_good_with_unfulfilled_need = { always = yes } } }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_market_remains }  }
+if = { limit = { scope:market = { NOT = { any_trade_good_with_unfulfilled_need = { always = yes } } any_trade_category_with_unfulfilled_need = { always = yes } } }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_market_category }  }
+# ssyx17_observe_end
+        }
+    }
+}
+
+ssyx_supply_clear = {
+    scope = character
+    saved_scopes = { market }
+    is_valid = { exists = scope:market scope:market = { any_trade_route_in_market = { var:ssyx_supply_destination ?= scope:market commissioner ?= root } } }
+    effect = {
+        if = {
+            limit = { exists = scope:market scope:market = { any_trade_route_in_market = { var:ssyx_supply_destination ?= scope:market commissioner ?= root } } }
+            save_temporary_scope_as = ssyx_issuer
+            scope:market = { save_temporary_scope_as = ssyx_market }
+            ssyx_withdraw_commissions = yes
+# ssyx17_observe_begin
+set_variable = { name = ssyx17_last value = flag:ssyx17_last_withdraw } if = { limit = { exists = scope:market } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_withdraw }  set_variable = { name = ssyx17_record_type_1 value = flag:market }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_withdraw }  set_variable = { name = ssyx17_record_obj_1 value = scope:market }  }
+if = { limit = { scope:market = { NOT = { any_trade_route_in_market = { var:ssyx_supply_destination ?= scope:market commissioner ?= root } } } }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_withdraw_none }  }
+if = { limit = { scope:market = { any_trade_route_in_market = { var:ssyx_supply_destination ?= scope:market commissioner ?= root } } }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_withdraw_remains }  }
+# ssyx17_observe_end
+        }
+    }
+}

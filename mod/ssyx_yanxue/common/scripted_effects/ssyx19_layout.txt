@@ -1,0 +1,27 @@
+﻿ssyx19_store_e = {
+ if = { limit = { var:ssyx19_en = 0 } set_variable = { name = ssyx19_e1 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_en = 1 } set_variable = { name = ssyx19_e2 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_en = 2 } set_variable = { name = ssyx19_e3 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_en = 3 } set_variable = { name = ssyx19_e4 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_en = 4 } set_variable = { name = ssyx19_e5 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_en = 5 } set_variable = { name = ssyx19_e6 value = flag:$KEY$ }  }
+ change_variable = { name = ssyx19_en add = 1 }
+}
+ssyx19_store_i = {
+ if = { limit = { var:ssyx19_in = 0 } set_variable = { name = ssyx19_i1 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 1 } set_variable = { name = ssyx19_i2 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 2 } set_variable = { name = ssyx19_i3 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 3 } set_variable = { name = ssyx19_i4 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 4 } set_variable = { name = ssyx19_i5 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 5 } set_variable = { name = ssyx19_i6 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 6 } set_variable = { name = ssyx19_i7 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 7 } set_variable = { name = ssyx19_i8 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 8 } set_variable = { name = ssyx19_i9 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 9 } set_variable = { name = ssyx19_i10 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 10 } set_variable = { name = ssyx19_i11 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 11 } set_variable = { name = ssyx19_i12 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 12 } set_variable = { name = ssyx19_i13 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 13 } set_variable = { name = ssyx19_i14 value = flag:$KEY$ }  }
+ else_if = { limit = { var:ssyx19_in = 14 } set_variable = { name = ssyx19_i15 value = flag:$KEY$ }  }
+ change_variable = { name = ssyx19_in add = 1 }
+}

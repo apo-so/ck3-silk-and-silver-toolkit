@@ -1,0 +1,171 @@
+﻿# 先取经办商会的快照。优先选玩家商会和已经营该市场的商人，再找其他商会。
+ssyx_collect_carriers = {
+    if = {
+        limit = { government_has_flag = government_is_merchant }
+        add_to_temporary_list = ssyx_carriers
+    }
+    scope:ssyx_market = {
+        every_trade_route_in_market = {
+            trade_route_owner ?= {
+                if = {
+                    limit = { is_alive = yes government_has_flag = government_is_merchant NOT = { is_in_list = ssyx_carriers } }
+                    add_to_temporary_list = ssyx_carriers
+                }
+            }
+        }
+    }
+    every_ruler = {
+        limit = { government_has_flag = government_is_merchant NOT = { is_in_list = ssyx_carriers } }
+        add_to_temporary_list = ssyx_carriers
+    }
+}
+
+ssyx_fulfil_good = {
+    every_in_list = {
+        list = ssyx_carriers
+        if = {
+            limit = {
+                scope:ssyx_market = { trade_good_unfulfilled_need = { target = scope:ssyx_good value > 0 } }
+                NOT = { any_trade_route = {
+                    commissioner ?= scope:ssyx_issuer
+                    var:ssyx_supply_destination ?= scope:ssyx_market
+                    var:ssyx_supplied_good ?= scope:ssyx_good
+                } }
+                can_create_commission_trade_route = { primary_good = scope:ssyx_good destination = scope:ssyx_market }
+            }
+            save_temporary_scope_value_as = { name = ssyx_unmet_before value = "scope:ssyx_market.trade_good_unfulfilled_need(scope:ssyx_good)" }
+            clear_saved_scope = ssyx_added_route
+            create_commission_trade_route = {
+                commissioner = scope:ssyx_issuer
+                primary_good = scope:ssyx_good
+                destination = scope:ssyx_market
+                years = 1
+                save_scope_as = ssyx_added_route
+            }
+            save_temporary_scope_value_as = { name = ssyx_net_delivered value = { value = scope:ssyx_unmet_before subtract = "scope:ssyx_market.trade_good_unfulfilled_need(scope:ssyx_good)" } }
+            scope:ssyx_added_route ?= {
+                # 保留真正补齐余量或至少多成交四分之一单位的订单。其余立即撤回。
+                if = {
+                    limit = { OR = {
+                        scope:ssyx_market = { trade_good_unfulfilled_need = { target = scope:ssyx_good value <= 0 } }
+                        scope:ssyx_net_delivered >= 0.25
+                    } }
+                    set_variable = { name = ssyx_supply_destination value = scope:ssyx_market }
+                    set_variable = { name = ssyx_supplied_good value = scope:ssyx_good }
+                }
+                else = { destroy_trade_route = yes }
+            }
+        }
+    }
+}
+
+ssyx_fulfil_category = {
+    every_in_list = {
+        list = ssyx_carriers
+        if = {
+            limit = {
+                scope:ssyx_market = { trade_category_unfulfilled_need = { target = scope:ssyx_category value > 0 } }
+                NOT = { any_trade_route = {
+                    commissioner ?= scope:ssyx_issuer
+                    var:ssyx_supply_destination ?= scope:ssyx_market
+                    var:ssyx_supplied_good ?= scope:ssyx_good
+                } }
+                can_create_commission_trade_route = { primary_good = scope:ssyx_good destination = scope:ssyx_market }
+            }
+            save_temporary_scope_value_as = { name = ssyx_unmet_before value = "scope:ssyx_market.trade_category_unfulfilled_need(scope:ssyx_category)" }
+            clear_saved_scope = ssyx_added_route
+            create_commission_trade_route = {
+                commissioner = scope:ssyx_issuer
+                primary_good = scope:ssyx_good
+                destination = scope:ssyx_market
+                years = 1
+                save_scope_as = ssyx_added_route
+            }
+            save_temporary_scope_value_as = { name = ssyx_net_delivered value = { value = scope:ssyx_unmet_before subtract = "scope:ssyx_market.trade_category_unfulfilled_need(scope:ssyx_category)" } }
+            scope:ssyx_added_route ?= {
+                # 保留真正补齐余量或至少多成交四分之一单位的订单。其余立即撤回。
+                if = {
+                    limit = { OR = {
+                        scope:ssyx_market = { trade_category_unfulfilled_need = { target = scope:ssyx_category value <= 0 } }
+                        scope:ssyx_net_delivered >= 0.25
+                    } }
+                    set_variable = { name = ssyx_supply_destination value = scope:ssyx_market }
+                    set_variable = { name = ssyx_supplied_good value = scope:ssyx_good }
+                }
+                else = { destroy_trade_route = yes }
+            }
+        }
+    }
+}
+
+ssyx_import_selected = {
+    scope:good = { save_temporary_scope_as = ssyx_good }
+    ssyx_fulfil_good = yes
+    if = {
+        limit = { scope:ssyx_market = { trade_good_unfulfilled_need = { target = scope:ssyx_good value <= 0 } } }
+        send_interface_toast = { title = ssyx_trade_single_met }
+    }
+    else = { send_interface_toast = { title = ssyx_trade_shortfall } }
+}
+
+ssyx_import_market = {
+    scope:ssyx_market = {
+        every_trade_good_with_unfulfilled_need = { add_to_temporary_list = ssyx_requested_goods }
+        every_trade_category_with_unfulfilled_need = { add_to_temporary_list = ssyx_requested_categories }
+    }
+    every_in_list = {
+        list = ssyx_requested_goods
+        save_temporary_scope_as = ssyx_good
+        ssyx_fulfil_good = yes
+    }
+    every_in_list = {
+        list = ssyx_requested_categories
+        save_temporary_scope_as = ssyx_category
+        every_trade_good_in_category = {
+            save_temporary_scope_as = ssyx_good
+            ssyx_fulfil_category = yes
+        }
+    }
+    # 后来成交的订单可让早先成交的货物重新分摊。只复核原有缺口的品种。
+    every_in_list = {
+        list = ssyx_requested_goods
+        save_temporary_scope_as = ssyx_good
+        if = {
+            limit = { scope:ssyx_market = { trade_good_unfulfilled_need = { target = scope:ssyx_good value > 0 } } }
+            ssyx_fulfil_good = yes
+        }
+    }
+    if = {
+        limit = { scope:ssyx_market = {
+            NOT = { any_trade_good_with_unfulfilled_need = { always = yes } }
+            NOT = { any_trade_category_with_unfulfilled_need = { always = yes } }
+        } }
+        send_interface_toast = { title = ssyx_trade_all_met }
+    }
+    else = { send_interface_toast = { title = ssyx_trade_shortfall } }
+}
+
+ssyx_withdraw_commissions = {
+    scope:ssyx_market = {
+        every_trade_route_in_market = {
+            limit = { var:ssyx_supply_destination ?= scope:ssyx_market commissioner ?= scope:ssyx_issuer }
+            add_to_temporary_list = ssyx_to_withdraw
+        }
+    }
+    every_in_list = {
+        list = ssyx_to_withdraw
+        limit = { var:ssyx_supply_destination ?= scope:ssyx_market commissioner ?= scope:ssyx_issuer }
+        destroy_trade_route = yes
+    }
+}
+
+# GUI 的单次同步命令传入当前市场首府的数据库键。
+ssyx_order_whole_market = {
+    title:$CAPITAL$.trade_market = { save_temporary_scope_as = ssyx_market }
+    if = {
+        limit = { exists = scope:ssyx_market }
+        save_temporary_scope_as = ssyx_issuer
+        ssyx_collect_carriers = yes
+        ssyx_import_market = yes
+    }
+}

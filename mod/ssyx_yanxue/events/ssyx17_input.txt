@@ -1,0 +1,15 @@
+﻿namespace = ssyx17_input
+ssyx17_input.1 = {
+    type = character_event
+    title = ssyx17_search_title
+    desc = ssyx17_search_help
+    theme = default
+    window = ssyx17_search_event
+    widget = {
+        gui = "ssyx17_search_text"
+        container = "ssyx17_search_input"
+        controller = { type = text data = { key = ssyx17_query default = { localization_key = ssyx17_current_query trigger = { always = yes } } } }
+        setup_scope = { root = { save_scope_as = text_target } }
+    }
+    option = { name = ssyx17_show_matches }
+}

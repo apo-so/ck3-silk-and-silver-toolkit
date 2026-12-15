@@ -1,0 +1,3 @@
+﻿ssyx17_count_vote_for = { value = 0 every_full_assembly_member_voting_for = { add = 1 } }
+ssyx17_count_vote_against = { value = 0 every_full_assembly_member_voting_against = { add = 1 } }
+ssyx17_count_vote_undecided = { value = 0 every_full_assembly_member_voting_undecided = { add = 1 } }

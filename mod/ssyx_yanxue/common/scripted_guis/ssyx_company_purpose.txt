@@ -1,0 +1,85 @@
+﻿# Merchant purpose belongs to the player character. Do not run on_pass or touch existing cooldowns.
+
+ssyx_purpose_family = {
+	scope = character
+	is_valid = {
+		realm_law_use_company_purpose = yes
+		NOT = { has_realm_law = company_purpose_family }
+	}
+	effect = {
+		add_realm_law_skip_effects = company_purpose_family
+		merchant_company_law_purpose_effect = yes
+# ssyx17_observe_begin
+if = { limit = { has_realm_law = company_purpose_family }  set_variable = { name = ssyx17_last value = flag:ssyx17_last_company } if = { limit = { exists = primary_title } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_company }  set_variable = { name = ssyx17_record_type_1 value = flag:title }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_company }  set_variable = { name = ssyx17_record_obj_1 value = primary_title }  }
+ }
+
+# ssyx17_observe_end
+	}
+}
+
+ssyx_purpose_artisan = {
+	scope = character
+	is_valid = {
+		realm_law_use_company_purpose = yes
+		NOT = { has_realm_law = company_purpose_artisan }
+	}
+	effect = {
+		add_realm_law_skip_effects = company_purpose_artisan
+		merchant_company_law_purpose_effect = yes
+# ssyx17_observe_begin
+if = { limit = { has_realm_law = company_purpose_artisan }  set_variable = { name = ssyx17_last value = flag:ssyx17_last_company } if = { limit = { exists = primary_title } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_company }  set_variable = { name = ssyx17_record_type_1 value = flag:title }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_company }  set_variable = { name = ssyx17_record_obj_1 value = primary_title }  }
+ }
+
+# ssyx17_observe_end
+	}
+}
+
+ssyx_purpose_creditor = {
+	scope = character
+	is_valid = {
+		realm_law_use_company_purpose = yes
+		NOT = { has_realm_law = company_purpose_creditor }
+	}
+	effect = {
+		add_realm_law_skip_effects = company_purpose_creditor
+		merchant_company_law_purpose_effect = yes
+# ssyx17_observe_begin
+if = { limit = { has_realm_law = company_purpose_creditor }  set_variable = { name = ssyx17_last value = flag:ssyx17_last_company } if = { limit = { exists = primary_title } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_company }  set_variable = { name = ssyx17_record_type_1 value = flag:title }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_company }  set_variable = { name = ssyx17_record_obj_1 value = primary_title }  }
+ }
+
+# ssyx17_observe_end
+	}
+}
+
+ssyx_purpose_caravaneer = {
+	scope = character
+	is_valid = {
+		realm_law_use_company_purpose = yes
+		NOT = { has_realm_law = company_purpose_caravaneer }
+	}
+	effect = {
+		add_realm_law_skip_effects = company_purpose_caravaneer
+		merchant_company_law_purpose_effect = yes
+# ssyx17_observe_begin
+if = { limit = { has_realm_law = company_purpose_caravaneer }  set_variable = { name = ssyx17_last value = flag:ssyx17_last_company } if = { limit = { exists = primary_title } if = { limit = { exists = var:ssyx17_record_kind_4  }  set_variable = { name = ssyx17_record_kind_5 value = var:ssyx17_record_kind_4 }  set_variable = { name = ssyx17_record_obj_5 value = var:ssyx17_record_obj_4 }  set_variable = { name = ssyx17_record_type_5 value = var:ssyx17_record_type_4 }  set_variable = { name = ssyx17_record_out_5 value = var:ssyx17_record_out_4 }  }
+if = { limit = { exists = var:ssyx17_record_kind_3  }  set_variable = { name = ssyx17_record_kind_4 value = var:ssyx17_record_kind_3 }  set_variable = { name = ssyx17_record_obj_4 value = var:ssyx17_record_obj_3 }  set_variable = { name = ssyx17_record_type_4 value = var:ssyx17_record_type_3 }  set_variable = { name = ssyx17_record_out_4 value = var:ssyx17_record_out_3 }  }
+if = { limit = { exists = var:ssyx17_record_kind_2  }  set_variable = { name = ssyx17_record_kind_3 value = var:ssyx17_record_kind_2 }  set_variable = { name = ssyx17_record_obj_3 value = var:ssyx17_record_obj_2 }  set_variable = { name = ssyx17_record_type_3 value = var:ssyx17_record_type_2 }  set_variable = { name = ssyx17_record_out_3 value = var:ssyx17_record_out_2 }  }
+if = { limit = { exists = var:ssyx17_record_kind_1  }  set_variable = { name = ssyx17_record_kind_2 value = var:ssyx17_record_kind_1 }  set_variable = { name = ssyx17_record_obj_2 value = var:ssyx17_record_obj_1 }  set_variable = { name = ssyx17_record_type_2 value = var:ssyx17_record_type_1 }  set_variable = { name = ssyx17_record_out_2 value = var:ssyx17_record_out_1 }  }
+ set_variable = { name = ssyx17_record_kind_1 value = flag:ssyx17_last_company }  set_variable = { name = ssyx17_record_type_1 value = flag:title }  set_variable = { name = ssyx17_record_out_1 value = flag:ssyx17_outcome_company }  set_variable = { name = ssyx17_record_obj_1 value = primary_title }  }
+ }
+
+# ssyx17_observe_end
+	}
+}

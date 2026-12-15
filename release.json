@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "mod": {
+    "file": "ck3-silk-and-silver-toolkit-v1.0.0.zip",
+    "order": [
+      "ssyx_yanxue.mod",
+      "ssyx_yanxue/common/decisions/ssyx17_open.txt",
+      "ssyx_yanxue/common/modifiers/ssyx17_room.txt",
+      "ssyx_yanxue/common/script_values/ssyx17_land_readout.txt",
+      "ssyx_yanxue/common/script_values/ssyx17_market_values.txt",
+      "ssyx_yanxue/common/script_values/ssyx17_votes.txt",
+      "ssyx_yanxue/common/scripted_effects/ssyx17_navigation.txt",
+      "ssyx_yanxue/common/scripted_effects/ssyx19_layout.txt",
+      "ssyx_yanxue/common/scripted_effects/ssyx23_main.txt",
+      "ssyx_yanxue/common/scripted_effects/ssyx_market_supply.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx17_actions.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx17_remove_district.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx18_holding.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx19_ui.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx20_space.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx23_main.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx_company_purpose.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx_district.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx_home.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx_laws.txt",
+      "ssyx_yanxue/common/scripted_guis/ssyx_market_supply.txt",
+      "ssyx_yanxue/common/scripted_triggers/ssyx17_land_guard.txt",
+      "ssyx_yanxue/descriptor.mod",
+      "ssyx_yanxue/events/ssyx17_input.txt",
+      "ssyx_yanxue/gui/event_window_widgets/ssyx17_search_text.gui",
+      "ssyx_yanxue/gui/event_windows/ssyx17_search_event.gui",
+      "ssyx_yanxue/gui/scripted_widgets/ssyx17_windows.txt",
+      "ssyx_yanxue/gui/ssyx17_record.gui",
+      "ssyx_yanxue/gui/ssyx17_window.gui",
+      "ssyx_yanxue/localization/simp_chinese/ssyx17_l_simp_chinese.yml",
+      "ssyx_yanxue/localization/simp_chinese/ssyx17_remove_district_l_simp_chinese.yml",
+      "ssyx_yanxue/localization/simp_chinese/ssyx18_l_simp_chinese.yml",
+      "ssyx_yanxue/localization/simp_chinese/ssyx19_home_l_simp_chinese.yml",
+      "ssyx_yanxue/localization/simp_chinese/ssyx21_native_l_simp_chinese.yml",
+      "ssyx_yanxue/localization/simp_chinese/ssyx_company_purpose_l_simp_chinese.yml",
+      "ssyx_yanxue/localization/simp_chinese/ssyx_l_laws_l_simp_chinese.yml",
+      "ssyx_yanxue/localization/simp_chinese/ssyx_l_simp_chinese.yml",
+      "ssyx_yanxue/localization/simp_chinese/ssyx_market_l_simp_chinese.yml"
+    ],
+    "date": [
+      2026,
+      12,
+      15,
+      18,
+      34,
+      2
+    ],
+    "dates": {},
+    "attr": 25165824,
+    "level": 9
+  },
+  "sha256": {
+    "ck3-silk-and-silver-toolkit-v1.0.0.zip": "17494e3da2cac6eceb741b3114649aa42d2fe074aee2f0d90aa6369f7282f089"
+  }
+}

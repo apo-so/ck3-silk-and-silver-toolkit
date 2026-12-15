@@ -1,0 +1,207 @@
+﻿window = {
+name = "ssyx17_record_window" layer = windows_layer parentanchor = right|vcenter widgetanchor = right|vcenter position = { -41 0 } size = { 462 527 } movable = yes using = Window_Background using = Window_Decoration
+visible = "[And(GetPlayer.IsValid, And(GetPlayer.MakeScope.Var('ssyx17_open').IsSet, GetPlayer.MakeScope.Var('ssyx17_log').IsSet))]"
+
+widget = {
+position = { 16 16 } size = { 430 497 } 
+header_pattern = {
+size = { 430 54 } 
+blockoverride "header_text" { text = "ssyx17_ui_487" }
+blockoverride "button_close" { onclick = "[GetScriptedGui('ssyx17_closelog').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+ }
+}
+text_single = {
+position = { 12 57 } size = { 410 37 }  autoresize = no align = left elide = right using = Font_Size_Medium alwaystransparent = yes  default_format = "#high"  text = "ssyx17_ui_488"
+
+}
+scrollbox = {
+position = { 11 101 } size = { 413 386 } 
+blockoverride "scrollbox_background" {} blockoverride "scrollbox_background_fade" {}
+blockoverride "scrollbox_margins" {}
+blockoverride "scrollbox_content" {
+vbox = {
+size = { 385 0 } minimumsize = { 385 0 } maximumsize = { 385 100000 } ignoreinvisible = yes spacing = 4 
+widget = {
+size = { 398 103 } visible = "[GetPlayer.MakeScope.Var('ssyx17_record_kind_1').IsSet]"
+
+background = { using = Background_Area_Dark }
+text_single = {
+position = { 10 5 } size = { 392 31 }  autoresize = no align = left elide = right using = Font_Size_Medium alwaystransparent = yes  default_format = "#high"  text = "[Localize(GetPlayer.MakeScope.Var('ssyx17_record_kind_1').GetFlagKey)]"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_1').GetFlagKey, 'land')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_489"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_1').GetFlagKey, 'home')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_490"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_1').GetFlagKey, 'market')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_491"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_1').GetFlagKey, 'title')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_492"
+
+}
+text_single = {
+position = { 10 72 } size = { 392 28 }  autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "[Localize(GetPlayer.MakeScope.Var('ssyx17_record_out_1').GetFlagKey)]"
+
+}
+
+}
+widget = {
+size = { 398 103 } visible = "[GetPlayer.MakeScope.Var('ssyx17_record_kind_2').IsSet]"
+
+background = { using = Background_Area_Dark }
+text_single = {
+position = { 10 5 } size = { 392 31 }  autoresize = no align = left elide = right using = Font_Size_Medium alwaystransparent = yes  default_format = "#high"  text = "[Localize(GetPlayer.MakeScope.Var('ssyx17_record_kind_2').GetFlagKey)]"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_2').GetFlagKey, 'land')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_493"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_2').GetFlagKey, 'home')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_494"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_2').GetFlagKey, 'market')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_495"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_2').GetFlagKey, 'title')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_496"
+
+}
+text_single = {
+position = { 10 72 } size = { 392 28 }  autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "[Localize(GetPlayer.MakeScope.Var('ssyx17_record_out_2').GetFlagKey)]"
+
+}
+
+}
+widget = {
+size = { 398 103 } visible = "[GetPlayer.MakeScope.Var('ssyx17_record_kind_3').IsSet]"
+
+background = { using = Background_Area_Dark }
+text_single = {
+position = { 10 5 } size = { 392 31 }  autoresize = no align = left elide = right using = Font_Size_Medium alwaystransparent = yes  default_format = "#high"  text = "[Localize(GetPlayer.MakeScope.Var('ssyx17_record_kind_3').GetFlagKey)]"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_3').GetFlagKey, 'land')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_497"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_3').GetFlagKey, 'home')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_498"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_3').GetFlagKey, 'market')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_499"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_3').GetFlagKey, 'title')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_500"
+
+}
+text_single = {
+position = { 10 72 } size = { 392 28 }  autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "[Localize(GetPlayer.MakeScope.Var('ssyx17_record_out_3').GetFlagKey)]"
+
+}
+
+}
+widget = {
+size = { 398 103 } visible = "[GetPlayer.MakeScope.Var('ssyx17_record_kind_4').IsSet]"
+
+background = { using = Background_Area_Dark }
+text_single = {
+position = { 10 5 } size = { 392 31 }  autoresize = no align = left elide = right using = Font_Size_Medium alwaystransparent = yes  default_format = "#high"  text = "[Localize(GetPlayer.MakeScope.Var('ssyx17_record_kind_4').GetFlagKey)]"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_4').GetFlagKey, 'land')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_501"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_4').GetFlagKey, 'home')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_502"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_4').GetFlagKey, 'market')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_503"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_4').GetFlagKey, 'title')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_504"
+
+}
+text_single = {
+position = { 10 72 } size = { 392 28 }  autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "[Localize(GetPlayer.MakeScope.Var('ssyx17_record_out_4').GetFlagKey)]"
+
+}
+
+}
+widget = {
+size = { 398 103 } visible = "[GetPlayer.MakeScope.Var('ssyx17_record_kind_5').IsSet]"
+
+background = { using = Background_Area_Dark }
+text_single = {
+position = { 10 5 } size = { 392 31 }  autoresize = no align = left elide = right using = Font_Size_Medium alwaystransparent = yes  default_format = "#high"  text = "[Localize(GetPlayer.MakeScope.Var('ssyx17_record_kind_5').GetFlagKey)]"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_5').GetFlagKey, 'land')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_505"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_5').GetFlagKey, 'home')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_506"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_5').GetFlagKey, 'market')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_507"
+
+}
+text_single = {
+position = { 10 39 } size = { 389 28 } visible = "[EqualTo_string(GetPlayer.MakeScope.Var('ssyx17_record_type_5').GetFlagKey, 'title')]"
+ autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "ssyx17_ui_508"
+
+}
+text_single = {
+position = { 10 72 } size = { 392 28 }  autoresize = no align = left elide = right using = Font_Size_Small alwaystransparent = yes  text = "[Localize(GetPlayer.MakeScope.Var('ssyx17_record_out_5').GetFlagKey)]"
+
+}
+
+}
+
+}
+}
+
+}
+text_single = {
+position = { 12 116 } size = { 402 39 } visible = "[Not(GetPlayer.MakeScope.Var('ssyx17_record_kind_1').IsSet)]"
+ autoresize = no align = left elide = right using = Font_Size_Medium alwaystransparent = yes  text = "ssyx17_ui_509"
+
+}
+
+}
+
+}

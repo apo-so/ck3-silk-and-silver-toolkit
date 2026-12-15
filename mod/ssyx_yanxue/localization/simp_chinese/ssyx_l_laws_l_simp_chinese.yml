@@ -1,0 +1,11 @@
+﻿l_simp_chinese:
+ ssyx_republic_laws_decision:0 "研学：切换共和国法律"
+ ssyx_republic_laws_desc:0 "点击法档立即切换，表决期间也可操作。需要提前结束当前议案时，另点「按当前票势结算」。"
+ ssyx_republic_laws_tip:0 "选择共和国法档"
+ ssyx_republic_laws_confirm:0 "应用所选法档"
+ ssyx_republic_laws_next:0 "点击上方法档即可应用"
+
+ ssyx_finish_current_vote:0 "按当前票势结算"
+ ssyx_finish_current_vote_tt:0 "将当前议案的截止日提前至明天。议员届时按实际意愿投票，原版议会依本地通过门槛裁决。"
+
+ ssyx_no_safe_space:0 "当前布局暂不支持该槽的即时建造"

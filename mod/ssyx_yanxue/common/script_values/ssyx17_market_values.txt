@@ -1,0 +1,323 @@
+﻿ssyx12_unmet_trade_good_beer = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_beer)" }
+}
+ssyx12_unmet_trade_good_wine = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_wine)" }
+}
+ssyx12_unmet_trade_good_horses = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_horses)" }
+}
+ssyx12_unmet_trade_good_cattle = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_cattle)" }
+}
+ssyx12_unmet_trade_good_grain = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_grain)" }
+}
+ssyx12_unmet_trade_good_millet = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_millet)" }
+}
+ssyx12_unmet_trade_good_rice = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_rice)" }
+}
+ssyx12_unmet_trade_good_wood = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_wood)" }
+}
+ssyx12_unmet_trade_good_hemp = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_hemp)" }
+}
+ssyx12_unmet_trade_good_meat = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_meat)" }
+}
+ssyx12_unmet_trade_good_fish = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_fish)" }
+}
+ssyx12_unmet_trade_good_iron = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_iron)" }
+}
+ssyx12_unmet_trade_good_copper = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_copper)" }
+}
+ssyx12_unmet_trade_good_silver = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_silver)" }
+}
+ssyx12_unmet_trade_good_gold = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_gold)" }
+}
+ssyx12_unmet_trade_good_stone = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_stone)" }
+}
+ssyx12_unmet_trade_good_textiles = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_textiles)" }
+}
+ssyx12_unmet_trade_good_furs = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_furs)" }
+}
+ssyx12_unmet_trade_good_leather = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_leather)" }
+}
+ssyx12_unmet_trade_good_wool = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_wool)" }
+}
+ssyx12_unmet_trade_good_cotton = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_cotton)" }
+}
+ssyx12_unmet_trade_good_flax = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_flax)" }
+}
+ssyx12_unmet_trade_good_cheese = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_cheese)" }
+}
+ssyx12_unmet_trade_good_fruit = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_fruit)" }
+}
+ssyx12_unmet_trade_good_oil = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_oil)" }
+}
+ssyx12_unmet_trade_good_honey = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_honey)" }
+}
+ssyx12_unmet_trade_good_tea = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_tea)" }
+}
+ssyx12_unmet_trade_good_gems = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_gems)" }
+}
+ssyx12_unmet_trade_good_amber = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_amber)" }
+}
+ssyx12_unmet_trade_good_ivory = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_ivory)" }
+}
+ssyx12_unmet_trade_good_jade = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_jade)" }
+}
+ssyx12_unmet_trade_good_ceramics = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_ceramics)" }
+}
+ssyx12_unmet_trade_good_glass = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_glass)" }
+}
+ssyx12_unmet_trade_good_jewelry = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_jewelry)" }
+}
+ssyx12_unmet_trade_good_lacquerware = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_lacquerware)" }
+}
+ssyx12_unmet_trade_good_silk = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_silk)" }
+}
+ssyx12_unmet_trade_good_sugar = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_sugar)" }
+}
+ssyx12_unmet_trade_good_spices = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_spices)" }
+}
+ssyx12_unmet_trade_good_salt = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_salt)" }
+}
+ssyx12_unmet_trade_good_dyes = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_dyes)" }
+}
+ssyx12_unmet_trade_good_alum = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_alum)" }
+}
+ssyx12_unmet_trade_good_medicaments = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_medicaments)" }
+}
+ssyx12_unmet_trade_good_incense = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_incense)" }
+}
+ssyx12_unmet_trade_good_books_paper = {
+ value = 0
+ if = { limit = { exists = var:ssyx17_market } value = "var:ssyx17_market.trade_good_unfulfilled_need(trade_good_type:trade_good_books_paper)" }
+}
+ssyx12_unmet_selected = {
+ value = 0
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_beer } value = ssyx12_unmet_trade_good_beer }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_wine } value = ssyx12_unmet_trade_good_wine }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_horses } value = ssyx12_unmet_trade_good_horses }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_cattle } value = ssyx12_unmet_trade_good_cattle }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_grain } value = ssyx12_unmet_trade_good_grain }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_millet } value = ssyx12_unmet_trade_good_millet }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_rice } value = ssyx12_unmet_trade_good_rice }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_wood } value = ssyx12_unmet_trade_good_wood }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_hemp } value = ssyx12_unmet_trade_good_hemp }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_meat } value = ssyx12_unmet_trade_good_meat }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_fish } value = ssyx12_unmet_trade_good_fish }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_iron } value = ssyx12_unmet_trade_good_iron }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_copper } value = ssyx12_unmet_trade_good_copper }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_silver } value = ssyx12_unmet_trade_good_silver }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_gold } value = ssyx12_unmet_trade_good_gold }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_stone } value = ssyx12_unmet_trade_good_stone }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_textiles } value = ssyx12_unmet_trade_good_textiles }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_furs } value = ssyx12_unmet_trade_good_furs }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_leather } value = ssyx12_unmet_trade_good_leather }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_wool } value = ssyx12_unmet_trade_good_wool }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_cotton } value = ssyx12_unmet_trade_good_cotton }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_flax } value = ssyx12_unmet_trade_good_flax }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_cheese } value = ssyx12_unmet_trade_good_cheese }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_fruit } value = ssyx12_unmet_trade_good_fruit }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_oil } value = ssyx12_unmet_trade_good_oil }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_honey } value = ssyx12_unmet_trade_good_honey }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_tea } value = ssyx12_unmet_trade_good_tea }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_gems } value = ssyx12_unmet_trade_good_gems }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_amber } value = ssyx12_unmet_trade_good_amber }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_ivory } value = ssyx12_unmet_trade_good_ivory }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_jade } value = ssyx12_unmet_trade_good_jade }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_ceramics } value = ssyx12_unmet_trade_good_ceramics }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_glass } value = ssyx12_unmet_trade_good_glass }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_jewelry } value = ssyx12_unmet_trade_good_jewelry }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_lacquerware } value = ssyx12_unmet_trade_good_lacquerware }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_silk } value = ssyx12_unmet_trade_good_silk }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_sugar } value = ssyx12_unmet_trade_good_sugar }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_spices } value = ssyx12_unmet_trade_good_spices }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_salt } value = ssyx12_unmet_trade_good_salt }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_dyes } value = ssyx12_unmet_trade_good_dyes }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_alum } value = ssyx12_unmet_trade_good_alum }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_medicaments } value = ssyx12_unmet_trade_good_medicaments }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_incense } value = ssyx12_unmet_trade_good_incense }
+ if = { limit = { var:ssyx17_good ?= trade_good_type:trade_good_books_paper } value = ssyx12_unmet_trade_good_books_paper }
+}
+
+ssyx10_market_short_count = {
+ value = 0
+ var:ssyx17_market ?= {
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_beer value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_wine value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_horses value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_cattle value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_grain value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_millet value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_rice value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_wood value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_hemp value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_meat value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_fish value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_iron value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_copper value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_silver value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_gold value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_stone value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_textiles value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_furs value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_leather value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_wool value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_cotton value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_flax value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_cheese value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_fruit value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_oil value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_honey value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_tea value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_gems value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_amber value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_ivory value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_jade value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_ceramics value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_glass value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_jewelry value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_lacquerware value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_silk value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_sugar value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_spices value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_salt value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_dyes value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_alum value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_medicaments value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_incense value > 0 } } add = 1 }
+  if = { limit = { trade_good_unfulfilled_need = { target = trade_good_type:trade_good_books_paper value > 0 } } add = 1 }
+ }
+}
+
+ssyx10_market_sent_count = {
+ value = 0
+ var:ssyx17_market ?= {
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_beer } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_wine } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_horses } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_cattle } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_grain } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_millet } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_rice } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_wood } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_hemp } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_meat } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_fish } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_iron } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_copper } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_silver } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_gold } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_stone } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_textiles } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_furs } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_leather } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_wool } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_cotton } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_flax } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_cheese } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_fruit } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_oil } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_honey } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_tea } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_gems } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_amber } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_ivory } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_jade } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_ceramics } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_glass } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_jewelry } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_lacquerware } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_silk } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_sugar } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_spices } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_salt } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_dyes } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_alum } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_medicaments } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_incense } } add = 1 }
+  if = { limit = { any_trade_route_in_market = { var:ssyx_supply_destination ?= root.var:ssyx17_market commissioner ?= root primary_trade_good ?= trade_good_type:trade_good_books_paper } } add = 1 }
+ }
+}

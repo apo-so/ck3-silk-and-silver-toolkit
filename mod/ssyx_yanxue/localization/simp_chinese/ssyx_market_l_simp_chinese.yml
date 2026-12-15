@@ -1,0 +1,10 @@
+﻿l_simp_chinese:
+ ssyx_supply_one_label:0 "调入所选商品"
+ ssyx_supply_all_label:0 "满足市场需求"
+ ssyx_supply_clear_label:0 "撤回研学商路"
+ ssyx_supply_one_tip:0 "委托能够实际送达的商会，为本市场调入所选商品。按原版即时交易读回缺口。每种商品保留一条一年期研学委托。经办商会遵守原版委托期限制。"
+ ssyx_supply_all_tip:0 "为当前市场从有余货的市场签发一年贸易委托，实际到货后更新供需。单人调度时可临时延长运距，签发完即恢复原值。"
+ ssyx_supply_clear_tip:0 "撤回你在本市场用研学工具建立的委托。普通商路和其他市场的委托继续运行。"
+ ssyx_trade_single_met:0 "所选商品的市场缺口已清零"
+ ssyx_trade_all_met:0 "本市场的商品和类别需求均已满足"
+ ssyx_trade_shortfall:0 "仍有市场缺口，可在需求栏查阅"
