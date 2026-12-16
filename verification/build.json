@@ -1,21 +1,21 @@
 {
-  "tag": "v1.0.0-ck3-1.21.2",
-  "source_ref": "refs/tags/v1.0.0-ck3-1.21.2",
+  "tag": "v1.0.0-ck3-1.21.2-player",
+  "source_ref": "refs/tags/v1.0.0-ck3-1.21.2-player",
   "python": "3.13.3",
   "command": "python build.py --verify",
   "published_files": {
-    "ck3-silk-and-silver-toolkit-v1.0.0-ck3-1.21.2.zip": {
+    "ck3-silk-and-silver-toolkit-v1.0.0-ck3-1.21.2-player.zip": {
       "bytes": 330052,
       "sha256": "989d18f7a3ae52be4ba9af4ec2aa4259bc6f3ce6328e0952ef98b55482ccd5ac"
     },
     "SHA256SUMS.txt": {
-      "bytes": 116,
-      "sha256": "ad3461182b607ea65a6a5ed63642b60244b67a91ad3a01124f9aeec0c925d2a0"
+      "bytes": 123,
+      "sha256": "dafbd6dd15d4168b7ef3bec27cf94e1e5d0c4f3e7feda7e271303518598eb2b7"
     }
   },
-  "release": "https://github.com/apo-so/ck3-silk-and-silver-toolkit/releases/tag/v1.0.0-ck3-1.21.2",
+  "release": "https://github.com/apo-so/ck3-silk-and-silver-toolkit/releases/tag/v1.0.0-ck3-1.21.2-player",
   "rebuilt_sha256": {
-    "ck3-silk-and-silver-toolkit-v1.0.0-ck3-1.21.2.zip": "989d18f7a3ae52be4ba9af4ec2aa4259bc6f3ce6328e0952ef98b55482ccd5ac"
+    "ck3-silk-and-silver-toolkit-v1.0.0-ck3-1.21.2-player.zip": "989d18f7a3ae52be4ba9af4ec2aa4259bc6f3ce6328e0952ef98b55482ccd5ac"
   },
   "source_sha256": {
     "build.py": "0127c792a2809dbc7fa022ea509524e856ca0b787513cccba8414ee7ba5b261d",
@@ -57,7 +57,7 @@
     "mod/ssyx_yanxue/localization/simp_chinese/ssyx_l_simp_chinese.yml": "dda08c58aad7f0ea891031f6be79f8ee5d22f9c54d95260764cd7b9a8f1bb9ec",
     "mod/ssyx_yanxue/localization/simp_chinese/ssyx_market_l_simp_chinese.yml": "4d9e7299a5d3c4616f885d622984e197cd4abfc16c14b3ba4bf2ea00d21666f0",
     "mod/ssyx_yanxue.mod": "6826eb03c287fb05329ef8852d2803c79e89bf0359c7afd9fe5dab60d682662b",
-    "release.json": "1ca9fc56771bd6a8fa02bc77fa89838590787db6842f013b8a26c3444369806a"
+    "release.json": "4da6971d6a0aa454a453adf9cc25ad2fbf00ed5b1da2599cb7148adcb42d8dcf"
   },
   "checked": "2026-12-16"
 }

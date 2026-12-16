@@ -1,5 +1,11 @@
 # 丝绸与白银研学工具包
 
+## 1.0.0 · 工坊首发
+
+游戏内从「决议」进入「重要决议」，选择「丝绸与白银研学工具包」。启用前请先备份存档。工坊版和手动安装版只用一个。
+
+[Steam 订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857110316) · [配套作品](https://steamcommunity.com/sharedfiles/filedetails/?id=3857110324) · [功能核验与限制](https://github.com/apo-so/ck3-silk-and-silver-toolkit/tree/v1.0.0-ck3-1.21.2-player/verification)
+
 ## 1.0.0 · CK3 1.21.2
 
 按类别补货时跳过目的地已有盈余的商品。开罗实测中，铁进口增加 30，琥珀仍缺 20。撤回委托不会保证市场中每个数字都恢复原值。
