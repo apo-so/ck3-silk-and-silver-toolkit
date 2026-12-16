@@ -1,4 +1,7 @@
 version="1.0.0"
-tags={ "Utilities" }
+tags={
+	"Utilities"
+	"1.21 'Florin'"
+}
 name="丝绸与白银研学工具包"
-supported_version="1.21.1"
+supported_version="1.21.2"

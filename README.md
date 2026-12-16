@@ -2,15 +2,21 @@
 
 [功能验收与对照图](verification/README.md) · [兼容性与已知限制](verification/README.md#兼容性与已知限制) · [构建与发布校验](verification/build.md)
 
-[下载 1.0.0 安装包](https://github.com/apo-so/ck3-silk-and-silver-toolkit/releases/download/v1.0.0/ck3-silk-and-silver-toolkit-v1.0.0.zip) · [打开交互式手册](https://37pw2uiiomfdx9dqqie.traesite.cn/) · [手册工程](https://github.com/apo-so/ck3-silk-and-silver-handbook)
+[下载 1.0.0 · CK3 1.21.2 安装包](https://github.com/apo-so/ck3-silk-and-silver-toolkit/releases/download/v1.0.0-ck3-1.21.2/ck3-silk-and-silver-toolkit-v1.0.0-ck3-1.21.2.zip) · [打开交互式手册](https://37pw2uiiomfdx9dqqie.traesite.cn/) · [手册工程](https://github.com/apo-so/ck3-silk-and-silver-handbook)
 
 ![威尼斯城堡与地产建设](docs/gallery/01_地产建设_威尼斯城堡.jpg)
 
 《丝绸与白银》更新后，我想知道先升城堡和先补货究竟有什么区别。这个工具包把五类操作放在同一个窗口里，方便从同一个存档分别尝试，再回到游戏里比较结果。
 
+## 1.0.0 · CK3 1.21.2
+
+按类别补货时跳过目的地已有盈余的商品。开罗实测中，铁进口增加 30，琥珀仍缺 20。撤回委托不会保证市场中每个数字都恢复原值。
+
+[本次下载](https://github.com/apo-so/ck3-silk-and-silver-toolkit/releases/tag/v1.0.0-ck3-1.21.2) · [原 1.0.0 下载](https://github.com/apo-so/ck3-silk-and-silver-toolkit/releases/tag/v1.0.0)
+
 ## 安装与打开
 
-面向《十字军之王 III》1.21.1，简体中文。解压上方安装包，将 `ssyx_yanxue` 和同级的 `ssyx_yanxue.mod` 一起放入 CK3 用户文档目录的 `mod` 文件夹。在启动器中加入播放集并启用。避免与同一作品的其他副本重复加载。
+面向《十字军之王 III》1.21.2，简体中文。解压上方安装包，将 `ssyx_yanxue` 和同级的 `ssyx_yanxue.mod` 一起放入 CK3 用户文档目录的 `mod` 文件夹。在启动器中加入播放集并启用。避免与同一作品的其他副本重复加载。
 
 **请先另存一份。** 进入游戏，依次打开「决议」→「重要决议」→「丝绸与白银研学工具包」→「打开研学窗口」。不需要安装手册。
 

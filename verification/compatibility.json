@@ -1,9 +1,27 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "results": [
     {
       "name": "CK3",
       "version": "1.21.2",
+      "paths_checked": 36,
+      "same_paths": [],
+      "toolkit_keys": {
+        "common/decisions": 1,
+        "common/modifiers": 1,
+        "common/script_values": 52,
+        "common/scripted_effects": 30,
+        "common/scripted_guis": 3163,
+        "common/scripted_triggers": 2,
+        "events": 1,
+        "localization": 2773,
+        "gui": 5
+      },
+      "same_keys": {}
+    },
+    {
+      "name": "旧神圣菜单（0.4.0）",
+      "version": "0.4.0",
       "paths_checked": 36,
       "same_paths": [],
       "toolkit_keys": {
@@ -39,7 +57,7 @@
     },
     {
       "name": "节制天下兵马：无地头衔管理器",
-      "version": "0.4.8",
+      "version": "6.7",
       "paths_checked": 36,
       "same_paths": [],
       "toolkit_keys": {
@@ -57,7 +75,7 @@
     },
     {
       "name": "节制天下兵马：军政分离与协防体系",
-      "version": "2026.11.21-dev",
+      "version": "6.7",
       "paths_checked": 36,
       "same_paths": [],
       "toolkit_keys": {

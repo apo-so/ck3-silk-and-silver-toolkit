@@ -70,6 +70,8 @@ ssyx_fulfil_category = {
                     var:ssyx_supply_destination ?= scope:ssyx_market
                     var:ssyx_supplied_good ?= scope:ssyx_good
                 } }
+                # A category deficit is not permission to import a good the destination already has in surplus.
+                scope:ssyx_market = { trade_good_surplus = { target = scope:ssyx_good value <= 0 } }
                 can_create_commission_trade_route = { primary_good = scope:ssyx_good destination = scope:ssyx_market }
             }
             save_temporary_scope_value_as = { name = ssyx_unmet_before value = "scope:ssyx_market.trade_category_unfulfilled_need(scope:ssyx_category)" }

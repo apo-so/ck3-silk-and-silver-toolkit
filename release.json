@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "mod": {
-    "file": "ck3-silk-and-silver-toolkit-v1.0.0.zip",
+    "file": "ck3-silk-and-silver-toolkit-v1.0.0-ck3-1.21.2.zip",
     "order": [
       "ssyx_yanxue.mod",
       "ssyx_yanxue/common/decisions/ssyx17_open.txt",
@@ -55,6 +55,8 @@
     "level": 9
   },
   "sha256": {
-    "ck3-silk-and-silver-toolkit-v1.0.0.zip": "17494e3da2cac6eceb741b3114649aa42d2fe074aee2f0d90aa6369f7282f089"
-  }
+    "ck3-silk-and-silver-toolkit-v1.0.0-ck3-1.21.2.zip": "989d18f7a3ae52be4ba9af4ec2aa4259bc6f3ce6328e0952ef98b55482ccd5ac"
+  },
+  "ck3": "1.21.2",
+  "release_tag": "v1.0.0-ck3-1.21.2"
 }

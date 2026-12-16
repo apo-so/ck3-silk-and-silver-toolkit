@@ -1,25 +1,21 @@
 {
-  "tag": "v1.0.0",
-  "source_commit": "3dfdb43ce0b66adbc4e43430b33f5e74df6fd272",
+  "tag": "v1.0.0-ck3-1.21.2",
+  "source_ref": "refs/tags/v1.0.0-ck3-1.21.2",
   "python": "3.13.3",
   "command": "python build.py --verify",
   "published_files": {
-    "ck3-silk-and-silver-toolkit-v1.0.0.zip": {
-      "bytes": 329959,
-      "sha256": "17494e3da2cac6eceb741b3114649aa42d2fe074aee2f0d90aa6369f7282f089",
-      "download_check": "full_file",
-      "downloaded_bytes_compared": 329959
+    "ck3-silk-and-silver-toolkit-v1.0.0-ck3-1.21.2.zip": {
+      "bytes": 330052,
+      "sha256": "989d18f7a3ae52be4ba9af4ec2aa4259bc6f3ce6328e0952ef98b55482ccd5ac"
     },
     "SHA256SUMS.txt": {
-      "bytes": 105,
-      "sha256": "ae062f7f3889bf019072bfdbb4c215ca3dc24d68cb29cb45f2f8aa17d88eca0d",
-      "download_check": "full_file",
-      "downloaded_bytes_compared": 105
+      "bytes": 116,
+      "sha256": "ad3461182b607ea65a6a5ed63642b60244b67a91ad3a01124f9aeec0c925d2a0"
     }
   },
-  "release": "https://github.com/apo-so/ck3-silk-and-silver-toolkit/releases/tag/v1.0.0",
+  "release": "https://github.com/apo-so/ck3-silk-and-silver-toolkit/releases/tag/v1.0.0-ck3-1.21.2",
   "rebuilt_sha256": {
-    "ck3-silk-and-silver-toolkit-v1.0.0.zip": "17494e3da2cac6eceb741b3114649aa42d2fe074aee2f0d90aa6369f7282f089"
+    "ck3-silk-and-silver-toolkit-v1.0.0-ck3-1.21.2.zip": "989d18f7a3ae52be4ba9af4ec2aa4259bc6f3ce6328e0952ef98b55482ccd5ac"
   },
   "source_sha256": {
     "build.py": "0127c792a2809dbc7fa022ea509524e856ca0b787513cccba8414ee7ba5b261d",
@@ -31,7 +27,7 @@
     "mod/ssyx_yanxue/common/scripted_effects/ssyx17_navigation.txt": "a4af5035c03ae9330d8f7165195fddb93ae4d56f87373df0c53c27d4d1797411",
     "mod/ssyx_yanxue/common/scripted_effects/ssyx19_layout.txt": "cf966d9a37a7c2cc1546cc5982f586dcd8e534dde60a912bc97a0c35c6ddee54",
     "mod/ssyx_yanxue/common/scripted_effects/ssyx23_main.txt": "0978234b9ed91fbe0157775a2ad9d2da8e7c6487de3346649f3bff1fb0983c20",
-    "mod/ssyx_yanxue/common/scripted_effects/ssyx_market_supply.txt": "3a49aad3fcf1f81b923a7bf00dd7a97f4dcef0877866fe5d5f070cdfca08b244",
+    "mod/ssyx_yanxue/common/scripted_effects/ssyx_market_supply.txt": "e308b97f69afb3adb37e359926f378befafb185f39987a9a7ed3a2d9952ffc25",
     "mod/ssyx_yanxue/common/scripted_guis/ssyx17_actions.txt": "134df3e1765d2bd7867048fc74b6409f7e7d2334cca7d46a1e2633266620c5dc",
     "mod/ssyx_yanxue/common/scripted_guis/ssyx17_remove_district.txt": "0916f31957a79e890741934bcfa422a0aefc0311fd9f2d47746e229b44712411",
     "mod/ssyx_yanxue/common/scripted_guis/ssyx18_holding.txt": "faf7b8c59e481c9006d917f1c44d850b03532a1b4b6aa3e1da26f85631d69c52",
@@ -44,7 +40,7 @@
     "mod/ssyx_yanxue/common/scripted_guis/ssyx_laws.txt": "70056b78b3dfeba96cc9ee69bdc73d17fbfa2cc0b0eb81fd9d03b54a306ea825",
     "mod/ssyx_yanxue/common/scripted_guis/ssyx_market_supply.txt": "0dd54f13293943e563cbe7095da5a21f6ed7e0b159e870f03916358f9594d6c8",
     "mod/ssyx_yanxue/common/scripted_triggers/ssyx17_land_guard.txt": "be441243f3b3968e038012364aaffdf7b021e5bb4df36a586eb803d4acde2509",
-    "mod/ssyx_yanxue/descriptor.mod": "c4e479aa14698773757f2438874106c346f56d63083142fc8b2ce7db57162c17",
+    "mod/ssyx_yanxue/descriptor.mod": "93a01d72d860953ce196b5463fbfebc15002a6416ec026de5b575ec693ca1f1e",
     "mod/ssyx_yanxue/events/ssyx17_input.txt": "26e3c0b1cd79ead959fe4f8e3f737cba19f5232b3b25ad56d4392dad7b364b01",
     "mod/ssyx_yanxue/gui/event_window_widgets/ssyx17_search_text.gui": "70ccf75399da0c2201d04dc8742726c5aac9fed122a15ffb7aac0c0ffa1bdf7d",
     "mod/ssyx_yanxue/gui/event_windows/ssyx17_search_event.gui": "4becfc68b3e474739f2e723e4880b7f7ed273e084e47074ad6580428b0ea77ea",
@@ -60,8 +56,8 @@
     "mod/ssyx_yanxue/localization/simp_chinese/ssyx_l_laws_l_simp_chinese.yml": "b232b08a6fb3f1b568f8cf077339d6d5ac396a739f3a14340f6b61349fa7c984",
     "mod/ssyx_yanxue/localization/simp_chinese/ssyx_l_simp_chinese.yml": "dda08c58aad7f0ea891031f6be79f8ee5d22f9c54d95260764cd7b9a8f1bb9ec",
     "mod/ssyx_yanxue/localization/simp_chinese/ssyx_market_l_simp_chinese.yml": "4d9e7299a5d3c4616f885d622984e197cd4abfc16c14b3ba4bf2ea00d21666f0",
-    "mod/ssyx_yanxue.mod": "b6c227fd5bfe9093fc8f502eb48babfb21b513454c257fc82e25078abc73e884",
-    "release.json": "4e3ad6e40a3f0a0ecb189a96bf4d08e3b56109cc040136adae419b1443da6c1a"
+    "mod/ssyx_yanxue.mod": "6826eb03c287fb05329ef8852d2803c79e89bf0359c7afd9fe5dab60d682662b",
+    "release.json": "1ca9fc56771bd6a8fa02bc77fa89838590787db6842f013b8a26c3444369806a"
   },
-  "checked": "2026-12-15"
+  "checked": "2026-12-16"
 }

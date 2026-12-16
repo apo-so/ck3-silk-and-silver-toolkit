@@ -1,0 +1,77 @@
+{
+  "game": "1.21.2",
+  "build": 27406151,
+  "mod": "1.0.0",
+  "candidate": "R2",
+  "candidate_sha256": "4020ab2f200a1eb9c924412542362375481c8606deef0b80f191bb28a4737525",
+  "market_script_sha256": "e308b97f69afb3adb37e359926f378befafb185f39987a9a7ed3a2d9952ffc25",
+  "steps": [
+    {
+      "step": "r2-20-iron-pre",
+      "png_sha256": "d99d2d0fc068fd84ea32160e012c669075de33cd40aaed6fa2a24cd2bd91650e",
+      "error_log_bytes": 0,
+      "image": "images/cairo-20.jpg"
+    },
+    {
+      "step": "r2-21-single-iron",
+      "png_sha256": "402c1b6755400b192b04e7c73416653e917032ccfe385c157ee7d14caf11e9b5",
+      "error_log_bytes": 0,
+      "image": "images/cairo-21.jpg"
+    },
+    {
+      "step": "r2-22-single-withdraw",
+      "png_sha256": "1fb26b8f71d1188c044cae4ca37f51ef9b4303d2959d99387682923eb2ad44f5",
+      "error_log_bytes": 0
+    },
+    {
+      "step": "r2-23-batch-exact",
+      "png_sha256": "38e6ad551bde8f9cbfe2aa66b4dceb92a57215fc6a534c5271aa4ece813a6822",
+      "error_log_bytes": 0,
+      "image": "images/cairo-23.jpg"
+    },
+    {
+      "step": "r2-24-textile",
+      "png_sha256": "782eb9236e9c66d4b49f122ff3a40b293f339234c245f157d8eb69b854379154",
+      "error_log_bytes": 0
+    },
+    {
+      "step": "r2-25-amber-pre",
+      "png_sha256": "b640e0798ea7b6910ec9d2a2e3386ab081f38b557ad609a59611a0bcec4b7842",
+      "error_log_bytes": 0
+    },
+    {
+      "step": "r2-26-amber-attempt",
+      "png_sha256": "78486bf4464da1ab8194d8c69d35a837724169f4b9a318d83b9be36d85bde4a7",
+      "error_log_bytes": 0,
+      "image": "images/cairo-26.jpg"
+    },
+    {
+      "step": "r2-27-batch-withdraw",
+      "png_sha256": "97ae4da7de675b1cf04e41373fe98970f04052b298360e01cc5ddcc45309b9e0",
+      "error_log_bytes": 0
+    },
+    {
+      "step": "r2-28-iron-final",
+      "png_sha256": "c2b21b756207a4a8d881585f927e98b71fdf0328148f7bd24aa7a9e7c4aa7ac4",
+      "error_log_bytes": 0,
+      "image": "images/cairo-28.jpg"
+    },
+    {
+      "step": "r2-29-withdraw-stable",
+      "png_sha256": "3604e419304585b9d66845576cac25f2f5d76dec784da3304b015d23b0e39288",
+      "error_log_bytes": 0
+    }
+  ],
+  "iron_imports": [
+    0,
+    30,
+    0,
+    30,
+    0
+  ],
+  "amber_remaining": 20,
+  "short_items_before": 17,
+  "short_items_after": 18,
+  "unchanged_route_ids": 19,
+  "scope": "撤单前后交易量差异没有同版本未操作组，不推定原因。"
+}
